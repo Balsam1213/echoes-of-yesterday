@@ -699,7 +699,7 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@94" type="Sprite2D" parent="YSorted" unique_id=967530049]
 position = Vector2(-96, 80)
-texture = ExtResource("4_tj285")
+texture = ExtResource("18_labwallvent")
 offset = Vector2(0, -24)
 
 [node name="@Sprite2D@95" type="Sprite2D" parent="YSorted" unique_id=631022186]
@@ -754,6 +754,21 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@105" type="Sprite2D" parent="YSorted" unique_id=41822528]
 position = Vector2(-64, 192)
+texture = ExtResource("4_tj285")
+offset = Vector2(0, -24)
+
+[node name="@Sprite2D@129" type="Sprite2D" parent="YSorted" unique_id=1900000129]
+position = Vector2(-32, 208)
+texture = ExtResource("4_tj285")
+offset = Vector2(0, -24)
+
+[node name="@Sprite2D@130" type="Sprite2D" parent="YSorted" unique_id=1900000130]
+position = Vector2(0, 224)
+texture = ExtResource("4_tj285")
+offset = Vector2(0, -24)
+
+[node name="@Sprite2D@131" type="Sprite2D" parent="YSorted" unique_id=1900000131]
+position = Vector2(32, 240)
 texture = ExtResource("4_tj285")
 offset = Vector2(0, -24)
 
@@ -834,7 +849,7 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@121" type="Sprite2D" parent="YSorted" unique_id=1697327106]
 position = Vector2(32, 80)
-texture = ExtResource("18_labwallvent")
+texture = ExtResource("4_tj285")
 offset = Vector2(0, -24)
 
 [node name="@Sprite2D@122" type="Sprite2D" parent="YSorted" unique_id=662613868]

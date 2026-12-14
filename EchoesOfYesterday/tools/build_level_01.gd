@@ -14,7 +14,7 @@ const SPAWN_CELL := Vector2i(2, 6)  # docs/05 出生区在南端;(2,7) 是周界
 const EXIT_CELLS: Array[Vector2i] = [Vector2i(5, 0), Vector2i(6, 0), Vector2i(7, 0)]
 const LAB_ASSETS := "res://assets/environment/lab/"
 const GRATE_CELLS: Array[Vector2i] = [Vector2i(2, 4), Vector2i(8, 5), Vector2i(9, 3)]
-const VENT_CELLS: Array[Vector2i] = [Vector2i(2, 2), Vector2i(8, 2)]
+const VENT_CELLS: Array[Vector2i] = [Vector2i(0, 4), Vector2i(8, 2)]
 static var FOOTPRINT := PackedVector2Array([Vector2(0, -16), Vector2(32, 0), Vector2(0, 16), Vector2(-32, 0)])
 
 
@@ -95,9 +95,11 @@ func _run() -> void:
 	for x in ROOM_W:
 		for y in ROOM_H:
 			if x == 0 or y == 0 or x == ROOM_W - 1 or y == ROOM_H - 1:
-				if Vector2i(x, 0) in EXIT_CELLS:
+				var cell := Vector2i(x, y)
+				if cell in EXIT_CELLS:
 					continue
-				ysorted.add_child(_make_wall(wall_tex, floor_layer.map_to_local(Vector2i(x, y))))
+				var texture := vent_tex if cell in VENT_CELLS else wall_tex
+				ysorted.add_child(_make_wall(texture, floor_layer.map_to_local(cell)))
 
 	# 横墙(网格行 y=2),门洞位留空
 	for x in range(1, ROOM_W - 1):
