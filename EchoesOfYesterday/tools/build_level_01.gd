@@ -12,6 +12,9 @@ const SWITCH_CELL := Vector2i(5, 4)
 const DEVICE_CELL := Vector2i(3, 5)
 const SPAWN_CELL := Vector2i(2, 6)  # docs/05 出生区在南端;(2,7) 是周界墙行,出生点须在其内一格
 const EXIT_CELLS: Array[Vector2i] = [Vector2i(5, 0), Vector2i(6, 0), Vector2i(7, 0)]
+const LAB_ASSETS := "res://assets/environment/lab/"
+const GRATE_CELLS: Array[Vector2i] = [Vector2i(2, 4), Vector2i(8, 5), Vector2i(9, 3)]
+const VENT_CELLS: Array[Vector2i] = [Vector2i(2, 2), Vector2i(8, 2)]
 static var FOOTPRINT := PackedVector2Array([Vector2(0, -16), Vector2(32, 0), Vector2(0, 16), Vector2(-32, 0)])
 
 
@@ -25,15 +28,28 @@ func _run() -> void:
 	level.set_script(load("res://scripts/level/level_01_manager.gd"))
 	level.next_scene = "res://scenes/levels/Level_02.tscn"  # 通关推进链(docs/10 §4)
 
+	# 仅给第一关加满屏底色。负层级始终位于关卡和 HUD 后面。
+	var backdrop := CanvasLayer.new()
+	backdrop.name = "Backdrop"
+	backdrop.layer = -1
+	level.add_child(backdrop)
+	var fill := ColorRect.new()
+	fill.name = "Fill"
+	fill.color = Color("111827")
+	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.add_child(fill)
+	fill.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
 	# --- TileSet(等距 64×32,DIAMOND_DOWN) ---
 	var tile_set := TileSet.new()
 	tile_set.tile_shape = TileSet.TILE_SHAPE_ISOMETRIC
 	tile_set.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_DOWN
 	tile_set.tile_size = Vector2i(64, 32)
 	var atlas := TileSetAtlasSource.new()
-	atlas.texture = load("res://assets/environment/floor_tile.png")
+	atlas.texture = load(LAB_ASSETS + "floor_atlas.png")
 	atlas.texture_region_size = Vector2i(64, 32)
 	atlas.create_tile(Vector2i.ZERO)
+	atlas.create_tile(Vector2i.RIGHT)
 	tile_set.add_source(atlas, 0)
 
 	var floor_layer := TileMapLayer.new()
@@ -41,7 +57,9 @@ func _run() -> void:
 	floor_layer.tile_set = tile_set
 	for x in ROOM_W:
 		for y in ROOM_H:
-			floor_layer.set_cell(Vector2i(x, y), 0, Vector2i.ZERO)
+			var cell := Vector2i(x, y)
+			var tile := Vector2i.RIGHT if cell in GRATE_CELLS else Vector2i.ZERO
+			floor_layer.set_cell(cell, 0, tile)
 	level.add_child(floor_layer)
 
 	# 地面贴花层(平底物件:开关底座等,恒在角色之下)
@@ -70,7 +88,8 @@ func _run() -> void:
 	ysorted.y_sort_enabled = true
 	level.add_child(ysorted)
 
-	var wall_tex: Texture2D = load("res://assets/environment/wall_block.png")
+	var wall_tex: Texture2D = load(LAB_ASSETS + "wall_panel.png")
+	var vent_tex: Texture2D = load(LAB_ASSETS + "wall_vent.png")
 
 	# 周界墙视觉(北缘同样扣除出口格)
 	for x in ROOM_W:
@@ -82,12 +101,14 @@ func _run() -> void:
 
 	# 横墙(网格行 y=2),门洞位留空
 	for x in range(1, ROOM_W - 1):
-		if Vector2i(x, 2) == DOOR_CELL:
+		var cell := Vector2i(x, 2)
+		if cell == DOOR_CELL:
 			continue
-		ysorted.add_child(_make_wall(wall_tex, floor_layer.map_to_local(Vector2i(x, 2))))
+		var texture := vent_tex if cell in VENT_CELLS else wall_tex
+		ysorted.add_child(_make_wall(texture, floor_layer.map_to_local(cell)))
 
 	# 机关:安全门 + 压力开关 + 时间记录装置
-	var door: StaticBody2D = (load("res://scenes/mechanisms/SecurityDoor.tscn") as PackedScene).instantiate()
+	var door: StaticBody2D = (load("res://scenes/mechanisms/LabSecurityDoor.tscn") as PackedScene).instantiate()
 	door.name = "SecurityDoor"
 	door.unique_name_in_owner = true
 	door.position = floor_layer.map_to_local(DOOR_CELL)
@@ -102,12 +123,12 @@ func _run() -> void:
 	# 开关底座贴花(地面层,恒在角色之下——平底物件不参与 Y-sort)
 	var sw_pad := Sprite2D.new()
 	sw_pad.name = "SwitchPad"
-	sw_pad.texture = load("res://assets/mechanisms/switch_pad.png")
+	sw_pad.texture = load(LAB_ASSETS + "pressure_plate.png")
 	sw_pad.position = floor_layer.map_to_local(SWITCH_CELL)
 	decals.add_child(sw_pad)
 	switch.bind_pad(sw_pad)
 
-	var device: Area2D = (load("res://scenes/mechanisms/TimeRecorderDevice.tscn") as PackedScene).instantiate()
+	var device: Area2D = (load("res://scenes/mechanisms/LabTimeRecorderDevice.tscn") as PackedScene).instantiate()
 	device.name = "TimeRecorderDevice"
 	device.unique_name_in_owner = true
 	device.position = floor_layer.map_to_local(DEVICE_CELL)
@@ -149,13 +170,14 @@ func _run() -> void:
 	_assign_owner(level, level)
 	var packed := PackedScene.new()
 	var err := packed.pack(level)
+	level.free()
 	if err != OK:
 		push_error("pack failed: %s" % err)
 		quit(1)
 		return
 	err = ResourceSaver.save(packed, "res://scenes/levels/Level_01.tscn")
 	print("Level_01.tscn saved, err=", err)
-	quit()
+	quit(0 if err == OK else 1)
 
 
 func _make_wall(tex: Texture2D, pos: Vector2) -> Sprite2D:
