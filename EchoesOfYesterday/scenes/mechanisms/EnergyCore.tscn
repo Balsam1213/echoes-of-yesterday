@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/interaction/energy_core.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/environment/test_block.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/mechanisms/light_dot.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/energy_core.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/energy_cell.png" id="3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_proximity"]
 radius = 56.0
@@ -30,7 +30,7 @@ texture = ExtResource("2")
 
 [node name="CoreLight" type="Sprite2D" parent="Body"]
 unique_name_in_owner = true
-position = Vector2(14, -2)
+position = Vector2(0, -1)
 texture = ExtResource("3")
 
 [node name="Solid" type="StaticBody2D" parent="."]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/interaction/phase_gate.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/environment/wall_block.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/phase_gate.png" id="2"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_blocker"]
 points = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
