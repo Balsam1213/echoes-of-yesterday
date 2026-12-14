@@ -29,10 +29,12 @@ The full campaign covers three chapters and eight levels, from your very first e
 
 ![Phase Corridor screenshot](media/phase-corridor.png)
 
+All eight levels share the same industrial lab palette, with continuous walls and metal flooring. Each mechanism has its own silhouette, and recording zones, interference fields, paradox fields, and exits use distinct floor markings. [View all eight levels](media/campaign-gallery.webp)
+
 ## The core loop
 
 1. **Observe** the room and its mechanisms.
-2. **Record** (R) a stretch of movement — recording may only *start* inside the level's recording zone, and ends by returning you to your starting position.
+2. **Record** (R) a stretch of movement. In levels 4–8, start inside the marked recording zone. Ending a recording returns you to its starting position.
 3. **Replay** (Space) — an echo spawns at the recording start and repeats your route frame by frame, then *parks* at its final position, still operating whatever it stands on.
 4. **Cooperate** — a switch held by your echo stays held while you walk through the door it opened.
 5. Only the most recent recording is kept; fire an echo before recording the next route. **X** deletes your newest echo when plans change, **Backspace** resets the whole room.
@@ -74,6 +76,8 @@ Level names: 1 First Echo · 2 Double Action · 3 Different Paths · 4 Time Inte
 
 ## Download & play
 
+The current Windows download is v0.4. To play the updated artwork shown above, run the project from source.
+
 1. Grab `EchoesOfYesterday_Chapter3_v0.1.zip` from the [**latest release**](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest).
 2. Unzip and run `EchoesOfYesterday.exe` (Windows 10/11 64-bit, nothing to install).
 3. If Windows SmartScreen warns about an unrecognized app: this build is not code-signed — click **More info → Run anyway**. Full details are in `操作说明.txt` inside the zip (Chinese, with per-level hints).
@@ -85,9 +89,10 @@ Level names: 1 First Echo · 2 Double Action · 3 Different Paths · 4 Time Inte
 3. CLI equivalents used by this repo:
 
 ```bash
-# run a level headless smoke / regression suite
-godot --path EchoesOfYesterday -s tools/regression_m7.gd
-godot --path EchoesOfYesterday -s tools/smoke_level08.gd
+# import assets, then run windowed regression and smoke tests
+godot --headless --path EchoesOfYesterday --import
+timeout 600 godot --path EchoesOfYesterday -s tools/regression_m7.gd
+timeout 600 godot --path EchoesOfYesterday -s tools/smoke_level08.gd
 
 # export the Windows build
 godot --headless --path EchoesOfYesterday --export-release "Windows Desktop" "../build/EchoesOfYesterday.exe"
@@ -105,7 +110,7 @@ Echoes of Yesterday/
 │   ├── scenes/      # levels, mechanisms, player, echo, UI
 │   ├── scripts/     # player / echo / recording / interaction / level / save / ui / core
 │   ├── tools/       # build_level_*.gd, regression_*.gd, smoke_*.gd, seal audit, probes
-│   └── assets/      # placeholder art & audio
+│   └── assets/      # lab, character and mechanism art, plus audio
 └── .agents/skills/echoes-of-yesterday-dev/   # project skill: contracts, isometric rules, hard rules, workflows
 ```
 
@@ -116,7 +121,8 @@ Echoes of Yesterday/
 
 ## Roadmap
 
-- [ ] Final art & audio pass (current visuals are functional placeholder cubes)
+- [x] Shared lab art and visual identities for mechanisms across all eight levels
+- [ ] Character and audio polish
 - [ ] Gamepad support
 - [ ] Code signing (removes the SmartScreen warning; options under evaluation)
 - [ ] Post-demo chapters / mechanics

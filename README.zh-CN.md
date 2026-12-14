@@ -29,10 +29,12 @@
 
 ![相位回廊截图](media/phase-corridor.png)
 
+八关采用统一的冷色工业实验室美术，包括连续墙面和金属地坪。不同机关有各自的轮廓，记录区、干扰场、悖论区和出口使用不同的地面标识。[查看八关实机总览](media/campaign-gallery.webp)
+
 ## 核心循环
 
 1. **观察**房间与机关。
-2. **记录**(R)一段移动——记录只能**从关卡的初始记录区开始**,结束时你会自动回到起录位置。
+2. 按 **R 记录**一段移动。第 4–8 关需要从标出的记录区开始。结束记录时，你会自动回到起录位置。
 3. **回放**(空格)——回声从起录点出现,逐帧重演你的路线,然后**停留在末帧**,继续压着它脚下的机关。
 4. **协作**——回声踩住的开关持续生效,你从它打开的门里走过去。
 5. 只保留最近一条记录:录新路线前,记得先发射上一条回声。计划有变时按 **X** 删除最新回声,**Backspace** 整间重置。
@@ -74,6 +76,8 @@
 
 ## 下载与运行
 
+当前 Windows 下载包为 v0.4。上图中的新美术可通过源码运行体验。
+
 1. 从 [**最新 Release**](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest) 下载 `EchoesOfYesterday_Chapter3_v0.1.zip`。
 2. 解压后双击 `EchoesOfYesterday.exe`(Windows 10/11 64 位,无需安装)。
 3. 若 Windows SmartScreen 提示"无法识别的应用":本构建未购买代码签名证书——点击**更多信息 → 仍要运行**。zip 内附完整 `操作说明.txt`(含轻度剧透的分关提示)。
@@ -85,9 +89,10 @@
 3. 本仓库使用的命令行等价操作:
 
 ```bash
-# 无头回归 / 关卡冒烟
-godot --path EchoesOfYesterday -s tools/regression_m7.gd
-godot --path EchoesOfYesterday -s tools/smoke_level08.gd
+# 先导入资源，再以窗口模式运行回归和冒烟
+godot --headless --path EchoesOfYesterday --import
+timeout 600 godot --path EchoesOfYesterday -s tools/regression_m7.gd
+timeout 600 godot --path EchoesOfYesterday -s tools/smoke_level08.gd
 
 # 导出 Windows 构建包
 godot --headless --path EchoesOfYesterday --export-release "Windows Desktop" "../build/EchoesOfYesterday.exe"
@@ -105,7 +110,7 @@ Echoes of Yesterday/
 │   ├── scenes/      # levels、mechanisms、player、echo、ui
 │   ├── scripts/     # player / echo / recording / interaction / level / save / ui / core
 │   ├── tools/       # build_level_*.gd、regression_*.gd、smoke_*.gd、密封审计、探针
-│   └── assets/      # 占位美术与音效
+│   └── assets/      # 实验室、角色、机关美术与音效
 └── .agents/skills/echoes-of-yesterday-dev/   # 项目专属技能:契约、等距法则、硬规则、工作流
 ```
 
@@ -116,7 +121,8 @@ Echoes of Yesterday/
 
 ## 路线图
 
-- [ ] 正式美术与音频(当前为功能性占位素材)
+- [x] 八关统一实验室美术与机关视觉区分
+- [ ] 角色美术与音频细化
 - [ ] 手柄支持
 - [ ] 代码签名(消除 SmartScreen 提示;方案评估中)
 - [ ] Demo 之后的章节与机关
