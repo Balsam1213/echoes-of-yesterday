@@ -1,23 +1,23 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scripts/level/level_05_manager.gd" id="1_ohnd3"]
-[ext_resource type="Texture2D" path="res://assets/environment/floor_tile.png" id="2_nowg5"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/floor_atlas.png" id="2_nowg5"]
 [ext_resource type="Texture2D" path="res://assets/mechanisms/light_dot.png" id="3_cllel"]
-[ext_resource type="Texture2D" path="res://assets/mechanisms/switch_pad.png" id="4_4xl8b"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/pressure_plate.png" id="4_4xl8b"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/RecordingZone.tscn" id="5_g5gud"]
 [ext_resource type="Script" path="res://scripts/interaction/recording_zone.gd" id="6_eo13s"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/InterferenceField.tscn" id="7_7e2g6"]
 [ext_resource type="Script" path="res://scripts/interaction/interference_field.gd" id="8_uh1ln"]
-[ext_resource type="Texture2D" path="res://assets/environment/wall_block.png" id="9_xssj4"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/wall_panel.png" id="9_xssj4"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/ToggleBarrier.tscn" id="10_idsrl"]
 [ext_resource type="Script" path="res://scripts/interaction/toggle_barrier.gd" id="11_wadec"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/PressureSwitch.tscn" id="12_iqq2e"]
 [ext_resource type="Script" path="res://scripts/interaction/pressure_switch.gd" id="13_vp3i6"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/EnergyCore.tscn" id="14_pd324"]
 [ext_resource type="Script" path="res://scripts/interaction/energy_core.gd" id="15_2s482"]
-[ext_resource type="PackedScene" path="res://scenes/mechanisms/TimeRecorderDevice.tscn" id="16_wq5ne"]
+[ext_resource type="PackedScene" path="res://scenes/mechanisms/LabTimeRecorderDevice.tscn" id="16_wq5ne"]
 [ext_resource type="Script" path="res://scripts/interaction/time_recorder_device.gd" id="17_1dnvw"]
-[ext_resource type="PackedScene" path="res://scenes/mechanisms/SecurityDoor.tscn" id="18_hmqgk"]
+[ext_resource type="PackedScene" path="res://scenes/mechanisms/LabSecurityDoor.tscn" id="18_hmqgk"]
 [ext_resource type="Script" path="res://scripts/interaction/security_door.gd" id="19_xvc2a"]
 [ext_resource type="Script" path="res://scripts/interaction/exit_area.gd" id="20_7c1ot"]
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="21_hy6tg"]
@@ -25,11 +25,17 @@
 [ext_resource type="Script" path="res://scripts/level/echo_manager.gd" id="23_muxp0"]
 [ext_resource type="PackedScene" path="res://scenes/ui/UI.tscn" id="24_cajhf"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="25_xghu7"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/interference_field.png" id="26_interference_field"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/exit_marker.png" id="27_exit_marker"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/record_anchor.png" id="28_record_anchor"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/wall_vent.png" id="29_wall_vent"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/door_indicator_rail.png" id="30_door_indicator_rail"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iuy1k"]
 texture = ExtResource("2_nowg5")
 texture_region_size = Vector2i(64, 32)
 0:0/0 = 0
+1:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_dvgo4"]
 tile_shape = 1
@@ -440,22 +446,19 @@ size = Vector2(44, 20)
 script = ExtResource("1_ohnd3")
 next_scene = "res://scenes/levels/Level_06.tscn"
 
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=1900000000]
+layer = -1
+
+[node name="Fill" type="ColorRect" parent="Backdrop" unique_id=1900000001]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+
 [node name="Floor" type="TileMapLayer" parent="." unique_id=1449477590]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAABAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAABAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAABAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_dvgo4")
-
-[node name="Decals" type="Node2D" parent="." unique_id=1418357015]
-
-[node name="SpawnMarker" type="Sprite2D" parent="Decals" unique_id=74535405]
-modulate = Color(0.271, 0.851, 0.949, 0.6)
-z_index = 1
-position = Vector2(-192, 192)
-scale = Vector2(3, 3)
-texture = ExtResource("3_cllel")
-
-[node name="SwitchAPad" type="Sprite2D" parent="Decals" unique_id=2018610883]
-position = Vector2(32, 80)
-texture = ExtResource("4_4xl8b")
 
 [node name="RecordingZone" type="Area2D" parent="." unique_id=651348700 instance=ExtResource("5_g5gud")]
 unique_name_in_owner = true
@@ -477,73 +480,97 @@ script = ExtResource("8_uh1ln")
 position = Vector2(288, 240)
 shape = SubResource("CircleShape2D_8moyo")
 
-[node name="@Polygon2D@4" type="Polygon2D" parent="FieldM" unique_id=1537031756]
+[node name="@Sprite2D@201" type="Sprite2D" parent="FieldM" unique_id=1900000002]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(288, 240)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@5" type="CollisionShape2D" parent="FieldM" unique_id=697737872]
 position = Vector2(256, 256)
 shape = SubResource("CircleShape2D_ckp6r")
 
-[node name="@Polygon2D@6" type="Polygon2D" parent="FieldM" unique_id=571439670]
+[node name="@Sprite2D@202" type="Sprite2D" parent="FieldM" unique_id=1900000003]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(256, 256)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@7" type="CollisionShape2D" parent="FieldM" unique_id=98308607]
 position = Vector2(224, 272)
 shape = SubResource("CircleShape2D_g0kx5")
 
-[node name="@Polygon2D@8" type="Polygon2D" parent="FieldM" unique_id=1124048686]
+[node name="@Sprite2D@203" type="Sprite2D" parent="FieldM" unique_id=1900000004]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(224, 272)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@9" type="CollisionShape2D" parent="FieldM" unique_id=1801845449]
 position = Vector2(192, 288)
 shape = SubResource("CircleShape2D_usm06")
 
-[node name="@Polygon2D@10" type="Polygon2D" parent="FieldM" unique_id=221599589]
+[node name="@Sprite2D@204" type="Sprite2D" parent="FieldM" unique_id=1900000005]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(192, 288)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@11" type="CollisionShape2D" parent="FieldM" unique_id=2003926902]
 position = Vector2(160, 304)
 shape = SubResource("CircleShape2D_e5q7l")
 
-[node name="@Polygon2D@12" type="Polygon2D" parent="FieldM" unique_id=2008481682]
+[node name="@Sprite2D@205" type="Sprite2D" parent="FieldM" unique_id=1900000006]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(160, 304)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@13" type="CollisionShape2D" parent="FieldM" unique_id=70717099]
 position = Vector2(128, 320)
 shape = SubResource("CircleShape2D_1e0pr")
 
-[node name="@Polygon2D@14" type="Polygon2D" parent="FieldM" unique_id=2103729006]
+[node name="@Sprite2D@206" type="Sprite2D" parent="FieldM" unique_id=1900000007]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(128, 320)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@15" type="CollisionShape2D" parent="FieldM" unique_id=198616471]
 position = Vector2(96, 336)
 shape = SubResource("CircleShape2D_mhab0")
 
-[node name="@Polygon2D@16" type="Polygon2D" parent="FieldM" unique_id=854653430]
+[node name="@Sprite2D@207" type="Sprite2D" parent="FieldM" unique_id=1900000008]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(96, 336)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@17" type="CollisionShape2D" parent="FieldM" unique_id=1017774977]
 position = Vector2(64, 352)
 shape = SubResource("CircleShape2D_my2di")
 
-[node name="@Polygon2D@18" type="Polygon2D" parent="FieldM" unique_id=1437886140]
+[node name="@Sprite2D@208" type="Sprite2D" parent="FieldM" unique_id=1900000009]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(64, 352)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
+
+[node name="Decals" type="Node2D" parent="." unique_id=1418357015]
+
+[node name="ExitMarker" type="Sprite2D" parent="Decals" unique_id=1900000010]
+position = Vector2(448, 224)
+texture = ExtResource("27_exit_marker")
+
+[node name="RecordingTint" type="Polygon2D" parent="Decals" unique_id=1900000011]
+color = Color(0.23, 0.66, 0.72, 0.11)
+polygon = PackedVector2Array(224, 96, 224, 304, -128, 304, -352, 192, 0, 16, 64, 16)
+
+[node name="RecordingBoundary" type="Line2D" parent="Decals" unique_id=1900000012]
+points = PackedVector2Array(224, 96, 224, 304, -128, 304, -352, 192, 0, 16, 64, 16)
+closed = true
+width = 2.0
+default_color = Color(0.48, 0.77, 0.8, 0.7)
+
+[node name="SpawnMarker" type="Sprite2D" parent="Decals" unique_id=74535405]
+position = Vector2(-192, 192)
+texture = ExtResource("28_record_anchor")
+
+[node name="SwitchAPad" type="Sprite2D" parent="Decals" unique_id=2018610883]
+position = Vector2(32, 80)
+texture = ExtResource("4_4xl8b")
 
 [node name="WallColliders" type="StaticBody2D" parent="." unique_id=1082579314]
 collision_mask = 0
@@ -1080,7 +1107,7 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@149" type="Sprite2D" parent="YSorted" unique_id=1446624727]
 position = Vector2(-192, 128)
-texture = ExtResource("9_xssj4")
+texture = ExtResource("29_wall_vent")
 offset = Vector2(0, -24)
 
 [node name="@Sprite2D@150" type="Sprite2D" parent="YSorted" unique_id=1787176926]
@@ -1290,7 +1317,7 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@191" type="Sprite2D" parent="YSorted" unique_id=1275269363]
 position = Vector2(448, 288)
-texture = ExtResource("9_xssj4")
+texture = ExtResource("29_wall_vent")
 offset = Vector2(0, -24)
 
 [node name="@Sprite2D@192" type="Sprite2D" parent="YSorted" unique_id=1954043212]
@@ -1380,15 +1407,22 @@ position = Vector2(416, 240)
 collision_mask = 0
 script = ExtResource("19_xvc2a")
 
+[node name="DoorIndicatorRail" type="Sprite2D" parent="YSorted" unique_id=1900000013]
+position = Vector2(416, 240)
+texture = ExtResource("30_door_indicator_rail")
+offset = Vector2(0, 7)
+
 [node name="LightA" type="Sprite2D" parent="YSorted" unique_id=992423779]
 unique_name_in_owner = true
-position = Vector2(398, 210)
+position = Vector2(416, 240)
 texture = ExtResource("3_cllel")
+offset = Vector2(-4, 6)
 
 [node name="LightC" type="Sprite2D" parent="YSorted" unique_id=982288850]
 unique_name_in_owner = true
-position = Vector2(434, 210)
+position = Vector2(416, 240)
 texture = ExtResource("3_cllel")
+offset = Vector2(4, 6)
 
 [node name="ExitArea" type="Area2D" parent="YSorted" unique_id=1592254152]
 unique_name_in_owner = true

@@ -1,14 +1,14 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scripts/level/level_02_manager.gd" id="1_vjhk1"]
-[ext_resource type="Texture2D" path="res://assets/environment/floor_tile.png" id="2_l2ngv"]
-[ext_resource type="Texture2D" path="res://assets/mechanisms/switch_pad.png" id="3_ecg72"]
-[ext_resource type="Texture2D" path="res://assets/environment/wall_block.png" id="4_58q00"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/floor_atlas.png" id="2_l2ngv"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/pressure_plate.png" id="3_ecg72"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/wall_panel.png" id="4_58q00"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/PressureSwitch.tscn" id="5_1ve6j"]
 [ext_resource type="Script" path="res://scripts/interaction/pressure_switch.gd" id="6_ivo2b"]
-[ext_resource type="PackedScene" path="res://scenes/mechanisms/SecurityDoor.tscn" id="7_ms3li"]
+[ext_resource type="PackedScene" path="res://scenes/mechanisms/LabSecurityDoor.tscn" id="7_ms3li"]
 [ext_resource type="Script" path="res://scripts/interaction/security_door.gd" id="8_mg36i"]
-[ext_resource type="PackedScene" path="res://scenes/mechanisms/TimeRecorderDevice.tscn" id="9_o8sti"]
+[ext_resource type="PackedScene" path="res://scenes/mechanisms/LabTimeRecorderDevice.tscn" id="9_o8sti"]
 [ext_resource type="Script" path="res://scripts/interaction/time_recorder_device.gd" id="10_k66mj"]
 [ext_resource type="Texture2D" path="res://assets/mechanisms/light_dot.png" id="11_i1214"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/ExitArea.tscn" id="12_msc46"]
@@ -18,11 +18,15 @@
 [ext_resource type="Script" path="res://scripts/level/echo_manager.gd" id="16_3qisv"]
 [ext_resource type="PackedScene" path="res://scenes/ui/UI.tscn" id="17_r2c1o"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="18_j2tld"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/exit_marker.png" id="19_exit_marker"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/wall_vent.png" id="20_wall_vent"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/door_indicator_rail.png" id="21_door_indicator_rail"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_op6uy"]
 texture = ExtResource("2_l2ngv")
 texture_region_size = Vector2i(64, 32)
 0:0/0 = 0
+1:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_3pfoh"]
 tile_shape = 1
@@ -304,11 +308,25 @@ radius = 14.0
 script = ExtResource("1_vjhk1")
 next_scene = "res://scenes/levels/Level_03.tscn"
 
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=1900000000]
+layer = -1
+
+[node name="Fill" type="ColorRect" parent="Backdrop" unique_id=1900000001]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+
 [node name="Floor" type="TileMapLayer" parent="." unique_id=332948578]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAABAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAABAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAABAAAAAAAJAAcAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_3pfoh")
 
 [node name="Decals" type="Node2D" parent="." unique_id=1655818830]
+
+[node name="ExitMarker" type="Sprite2D" parent="Decals" unique_id=1900000002]
+position = Vector2(224, 112)
+texture = ExtResource("19_exit_marker")
 
 [node name="SwitchAPad" type="Sprite2D" parent="Decals" unique_id=519987268]
 position = Vector2(32, 144)
@@ -706,7 +724,7 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@96" type="Sprite2D" parent="YSorted" unique_id=301867693]
 position = Vector2(-96, 80)
-texture = ExtResource("4_58q00")
+texture = ExtResource("20_wall_vent")
 offset = Vector2(0, -24)
 
 [node name="@Sprite2D@97" type="Sprite2D" parent="YSorted" unique_id=881383536]
@@ -886,7 +904,7 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@132" type="Sprite2D" parent="YSorted" unique_id=852187778]
 position = Vector2(224, 176)
-texture = ExtResource("4_58q00")
+texture = ExtResource("20_wall_vent")
 offset = Vector2(0, -24)
 
 [node name="@Sprite2D@133" type="Sprite2D" parent="YSorted" unique_id=1186307436]
@@ -928,15 +946,22 @@ collision_layer = 8
 collision_mask = 2
 script = ExtResource("10_k66mj")
 
+[node name="DoorIndicatorRail" type="Sprite2D" parent="YSorted" unique_id=1900000003]
+position = Vector2(160, 144)
+texture = ExtResource("21_door_indicator_rail")
+offset = Vector2(0, 7)
+
 [node name="LightA" type="Sprite2D" parent="YSorted" unique_id=2097747555]
 unique_name_in_owner = true
-position = Vector2(126, 114)
+position = Vector2(160, 144)
 texture = ExtResource("11_i1214")
+offset = Vector2(-4, 6)
 
 [node name="LightB" type="Sprite2D" parent="YSorted" unique_id=354123725]
 unique_name_in_owner = true
-position = Vector2(194, 114)
+position = Vector2(160, 144)
 texture = ExtResource("11_i1214")
+offset = Vector2(4, 6)
 
 [node name="ExitArea" type="Area2D" parent="YSorted" unique_id=590705563 instance=ExtResource("12_msc46")]
 unique_name_in_owner = true

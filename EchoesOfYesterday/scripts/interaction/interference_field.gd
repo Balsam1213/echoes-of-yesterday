@@ -9,17 +9,21 @@ extends Area2D
 signal echo_dissolved(echo: Node2D)
 signal player_entered(body: Node2D)  # 玩家踏入(免疫伤害,仅教学预警钩子,T-41)
 
-const FIELD_COLOR := Color(0.851, 0.365, 0.365, 0.34)  # #D95D5D 半透明覆格
+const FIELD_COLOR := Color(1.0, 0.48, 0.39, 0.62)  # 暖红条纹覆格
 ## 判定圈半径(格中心):等距车道与邻格场心的最小间隙 ~28.6px(回声圆心 reach ≈19px),
 ## r8 留 ≥11px 确定裕量——贴行车道绝不误伤;穿越格心的回声必触发(docs/14 E-41 判定口径)
 const TRIGGER_RADIUS := 8.0
-## 视觉:全格红覆格(用户验收反馈,可读性优先——整格铺红明确"此路危险")
-static var FOOTPRINT := PackedVector2Array([Vector2(0, -16), Vector2(32, 0), Vector2(0, 16), Vector2(-32, 0)])
+const FIELD_TEXTURE := preload("res://assets/environment/lab/interference_field.png")
 
-var _visuals: Array[Polygon2D] = []
+var _visuals: Array[Sprite2D] = []
 
 
 func _ready() -> void:
+	# 构建工具将子节点保存进场景，覆盖列表在实例化时重新收集。
+	_visuals.clear()
+	for child in get_children():
+		if child is Sprite2D:
+			_visuals.append(child)
 	add_to_group("mechanism")
 	body_entered.connect(_on_body_entered)
 
@@ -32,12 +36,12 @@ func add_cell(world_pos: Vector2) -> void:
 	cs.shape = shape
 	cs.position = world_pos
 	add_child(cs)
-	var poly := Polygon2D.new()
-	poly.polygon = FOOTPRINT
-	poly.position = world_pos
-	poly.color = FIELD_COLOR
-	add_child(poly)
-	_visuals.append(poly)
+	var overlay := Sprite2D.new()
+	overlay.texture = FIELD_TEXTURE
+	overlay.position = world_pos
+	overlay.modulate = FIELD_COLOR
+	add_child(overlay)
+	_visuals.append(overlay)
 
 
 func force_reset() -> void:
@@ -54,6 +58,6 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _physics_process(_delta: float) -> void:
 	## 视觉脉动(纯表现,不影响判定);Time.get_ticks_msec 仅用于外观
-	var pulse := 0.30 + 0.12 * sin(Time.get_ticks_msec() / 400.0)
+	var pulse := 0.57 + 0.08 * sin(Time.get_ticks_msec() / 400.0)
 	for v in _visuals:
-		v.color.a = pulse
+		v.modulate.a = pulse

@@ -2,6 +2,8 @@ extends SceneTree
 ## 构建 Level_02.tscn(T-D,docs/11 §3):12×8;双开关 AND 门;回声上限 2。
 ## 运行:godot --headless --path . -s tools/build_level_02.gd
 
+const LAB := preload("res://tools/lab_visuals.gd")
+
 const ROOM_W := 12
 const ROOM_H := 8
 const DOOR_CELL := Vector2i(6, 2)
@@ -10,6 +12,8 @@ const SWITCH_B_CELL := Vector2i(8, 4)
 const DEVICE_CELL := Vector2i(2, 5)
 const SPAWN_CELL := Vector2i(2, 6)
 const EXIT_CELL := Vector2i(6, 0)
+const GRATE_CELLS: Array[Vector2i] = [Vector2i(2, 4), Vector2i(9, 6), Vector2i(5, 1)]
+const VENT_CELLS: Array[Vector2i] = [Vector2i(0, 4), Vector2i(8, 2)]
 static var FOOTPRINT := PackedVector2Array([Vector2(0, -16), Vector2(32, 0), Vector2(0, 16), Vector2(-32, 0)])
 
 
@@ -23,28 +27,15 @@ func _run() -> void:
 	level.set_script(load("res://scripts/level/level_02_manager.gd"))
 	level.next_scene = "res://scenes/levels/Level_03.tscn"  # 通关推进链(docs/10 §4)
 
-	var tile_set := TileSet.new()
-	tile_set.tile_shape = TileSet.TILE_SHAPE_ISOMETRIC
-	tile_set.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_DOWN
-	tile_set.tile_size = Vector2i(64, 32)
-	var atlas := TileSetAtlasSource.new()
-	atlas.texture = load("res://assets/environment/floor_tile.png")
-	atlas.texture_region_size = Vector2i(64, 32)
-	atlas.create_tile(Vector2i.ZERO)
-	tile_set.add_source(atlas, 0)
-
-	var floor_layer := TileMapLayer.new()
-	floor_layer.name = "Floor"
-	floor_layer.tile_set = tile_set
-	for x in ROOM_W:
-		for y in ROOM_H:
-			floor_layer.set_cell(Vector2i(x, y), 0, Vector2i.ZERO)
+	LAB.add_backdrop(level)
+	var floor_layer := LAB.make_floor(Vector2i(ROOM_W, ROOM_H), GRATE_CELLS)
 	level.add_child(floor_layer)
 
 	# 地面贴花层(平底物件:开关底座等,恒在角色之下)
 	var decals := Node2D.new()
 	decals.name = "Decals"
 	level.add_child(decals)
+	LAB.add_exit_marker(decals, floor_layer.map_to_local(EXIT_CELL))
 
 	# 墙体碰撞:周界(北缘扣除出口格)+ 横墙(门洞除外)+ 出口背后虚拟格
 	var wall_cells: Array[Vector2i] = []
@@ -66,16 +57,15 @@ func _run() -> void:
 	ysorted.y_sort_enabled = true
 	level.add_child(ysorted)
 
-	var wall_tex: Texture2D = load("res://assets/environment/wall_block.png")
 	for x in ROOM_W:
 		for y in ROOM_H:
 			if x == 0 or y == 0 or x == ROOM_W - 1 or y == ROOM_H - 1:
 				if Vector2i(x, 0) == EXIT_CELL:
 					continue
-				ysorted.add_child(_make_wall(wall_tex, floor_layer.map_to_local(Vector2i(x, y))))
+				ysorted.add_child(LAB.make_wall(floor_layer, Vector2i(x, y), VENT_CELLS))
 	for x in range(1, ROOM_W - 1):
 		if Vector2i(x, 2) != DOOR_CELL:
-			ysorted.add_child(_make_wall(wall_tex, floor_layer.map_to_local(Vector2i(x, 2))))
+			ysorted.add_child(LAB.make_wall(floor_layer, Vector2i(x, 2), VENT_CELLS))
 
 	# 机关:双开关 + 安全门 + 装置
 	var sw_a: Area2D = (load("res://scenes/mechanisms/PressureSwitch.tscn") as PackedScene).instantiate()
@@ -84,10 +74,7 @@ func _run() -> void:
 	sw_a.position = floor_layer.map_to_local(SWITCH_A_CELL)
 	ysorted.add_child(sw_a)
 
-	var sw_a_pad := Sprite2D.new()
-	sw_a_pad.name = "SwitchAPad"
-	sw_a_pad.texture = load("res://assets/mechanisms/switch_pad.png")
-	sw_a_pad.position = floor_layer.map_to_local(SWITCH_A_CELL)
+	var sw_a_pad := LAB.make_pad(floor_layer, SWITCH_A_CELL, "SwitchAPad")
 	decals.add_child(sw_a_pad)
 	sw_a.bind_pad(sw_a_pad)
 
@@ -97,39 +84,24 @@ func _run() -> void:
 	sw_b.position = floor_layer.map_to_local(SWITCH_B_CELL)
 	ysorted.add_child(sw_b)
 
-	var sw_b_pad := Sprite2D.new()
-	sw_b_pad.name = "SwitchBPad"
-	sw_b_pad.texture = load("res://assets/mechanisms/switch_pad.png")
-	sw_b_pad.position = floor_layer.map_to_local(SWITCH_B_CELL)
+	var sw_b_pad := LAB.make_pad(floor_layer, SWITCH_B_CELL, "SwitchBPad")
 	decals.add_child(sw_b_pad)
 	sw_b.bind_pad(sw_b_pad)
 
-	var door: StaticBody2D = (load("res://scenes/mechanisms/SecurityDoor.tscn") as PackedScene).instantiate()
+	var door: StaticBody2D = (load("res://scenes/mechanisms/LabSecurityDoor.tscn") as PackedScene).instantiate()
 	door.name = "SecurityDoor"
 	door.unique_name_in_owner = true
 	door.position = floor_layer.map_to_local(DOOR_CELL)
 	ysorted.add_child(door)
 
-	var device: Area2D = (load("res://scenes/mechanisms/TimeRecorderDevice.tscn") as PackedScene).instantiate()
+	var device: Area2D = (load("res://scenes/mechanisms/LabTimeRecorderDevice.tscn") as PackedScene).instantiate()
 	device.name = "TimeRecorderDevice"
 	device.unique_name_in_owner = true
 	device.position = floor_layer.map_to_local(DEVICE_CELL)
 	ysorted.add_child(device)
 
 	# 门体双指示灯(关卡层驱动,docs/11 §4)
-	var door_pos := floor_layer.map_to_local(DOOR_CELL)
-	var light_a := Sprite2D.new()
-	light_a.name = "LightA"
-	light_a.unique_name_in_owner = true
-	light_a.texture = load("res://assets/mechanisms/light_dot.png")
-	light_a.position = door_pos + Vector2(-34, -30)
-	ysorted.add_child(light_a)
-	var light_b := Sprite2D.new()
-	light_b.name = "LightB"
-	light_b.unique_name_in_owner = true
-	light_b.texture = load("res://assets/mechanisms/light_dot.png")
-	light_b.position = door_pos + Vector2(34, -30)
-	ysorted.add_child(light_b)
+	LAB.add_door_indicators(ysorted, door.position, ["LightA", "LightB"])
 
 	# 出口触发区(单格)
 	var exit: Area2D = (load("res://scenes/mechanisms/ExitArea.tscn") as PackedScene).instantiate()
@@ -164,21 +136,14 @@ func _run() -> void:
 	_assign_owner(level, level)
 	var packed := PackedScene.new()
 	var err := packed.pack(level)
+	level.free()
 	if err != OK:
 		push_error("pack failed: %s" % err)
 		quit(1)
 		return
 	err = ResourceSaver.save(packed, "res://scenes/levels/Level_02.tscn")
 	print("Level_02.tscn saved, err=", err)
-	quit()
-
-
-func _make_wall(tex: Texture2D, pos: Vector2) -> Sprite2D:
-	var sprite := Sprite2D.new()
-	sprite.texture = tex
-	sprite.position = pos
-	sprite.offset = Vector2(0, -24)
-	return sprite
+	quit(0 if err == OK else 1)
 
 
 ## 只给无主节点设置 owner(docs/03 §1:防影子副本)

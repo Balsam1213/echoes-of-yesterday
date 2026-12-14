@@ -1,23 +1,23 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scripts/level/level_06_manager.gd" id="1_e3c2q"]
-[ext_resource type="Texture2D" path="res://assets/environment/floor_tile.png" id="2_tkleo"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/floor_atlas.png" id="2_tkleo"]
 [ext_resource type="Texture2D" path="res://assets/mechanisms/light_dot.png" id="3_w8l13"]
-[ext_resource type="Texture2D" path="res://assets/mechanisms/switch_pad.png" id="4_l3601"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/pressure_plate.png" id="4_l3601"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/RecordingZone.tscn" id="5_qg752"]
 [ext_resource type="Script" path="res://scripts/interaction/recording_zone.gd" id="6_sdjpl"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/InterferenceField.tscn" id="7_e33sx"]
 [ext_resource type="Script" path="res://scripts/interaction/interference_field.gd" id="8_xejwr"]
-[ext_resource type="Texture2D" path="res://assets/environment/wall_block.png" id="9_t0bvl"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/wall_panel.png" id="9_t0bvl"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/PressureSwitch.tscn" id="10_p17vc"]
 [ext_resource type="Script" path="res://scripts/interaction/pressure_switch.gd" id="11_6x760"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/TimeLockSwitch.tscn" id="12_u47u3"]
 [ext_resource type="Script" path="res://scripts/interaction/time_lock_switch.gd" id="13_x0p0k"]
 [ext_resource type="PackedScene" path="res://scenes/mechanisms/EnergyCore.tscn" id="14_o1o8c"]
 [ext_resource type="Script" path="res://scripts/interaction/energy_core.gd" id="15_04d11"]
-[ext_resource type="PackedScene" path="res://scenes/mechanisms/TimeRecorderDevice.tscn" id="16_gtgd2"]
+[ext_resource type="PackedScene" path="res://scenes/mechanisms/LabTimeRecorderDevice.tscn" id="16_gtgd2"]
 [ext_resource type="Script" path="res://scripts/interaction/time_recorder_device.gd" id="17_1kk8o"]
-[ext_resource type="PackedScene" path="res://scenes/mechanisms/SecurityDoor.tscn" id="18_opdel"]
+[ext_resource type="PackedScene" path="res://scenes/mechanisms/LabSecurityDoor.tscn" id="18_opdel"]
 [ext_resource type="Script" path="res://scripts/interaction/security_door.gd" id="19_gxk51"]
 [ext_resource type="Script" path="res://scripts/interaction/exit_area.gd" id="20_futv6"]
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="21_xbb7p"]
@@ -25,11 +25,18 @@
 [ext_resource type="Script" path="res://scripts/level/echo_manager.gd" id="23_ixwj3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/UI.tscn" id="24_82x56"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="25_i75rl"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/interference_field.png" id="26_interference_field"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/exit_marker.png" id="27_exit_marker"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/record_anchor.png" id="28_record_anchor"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/time_lock_plate.png" id="29_time_lock_plate"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/wall_vent.png" id="30_wall_vent"]
+[ext_resource type="Texture2D" path="res://assets/environment/lab/door_indicator_rail.png" id="31_door_indicator_rail"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wd3ly"]
 texture = ExtResource("2_tkleo")
 texture_region_size = Vector2i(64, 32)
 0:0/0 = 0
+1:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_12biv"]
 tile_shape = 1
@@ -519,33 +526,21 @@ size = Vector2(44, 20)
 
 [node name="Level_06" type="Node2D" unique_id=1476792144]
 script = ExtResource("1_e3c2q")
-
 next_scene = "res://scenes/levels/Level_07.tscn"
 
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=1900000000]
+layer = -1
+
+[node name="Fill" type="ColorRect" parent="Backdrop" unique_id=1900000001]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+
 [node name="Floor" type="TileMapLayer" parent="." unique_id=1839776405]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAABAA0AAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAACAA0AAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAEAA0AAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAAAAAAAAAFAA0AAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAAAAAAAAAAGAAwAAAAAAAAAAAAGAA0AAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAHAAwAAAAAAAAAAAAHAA0AAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAIAA0AAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAAAAAAAAAJAAwAAAAAAAAAAAAJAA0AAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAAAAAAAAAAKAAwAAAAAAAAAAAAKAA0AAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAALAA0AAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAAMAAwAAAAAAAAAAAAMAA0AAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAEAAAAAAAAAAAAQAAIAAAAAAAAAAAAQAAMAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAAQAAwAAAAAAAAAAAAQAA0AAAAAAAAAAAARAAAAAAAAAAAAAAARAAEAAAAAAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAAAAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAARAAwAAAAAAAAAAAARAA0AAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAABAA0AAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAACAA0AAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAABAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAEAA0AAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAAAAAAAAAFAA0AAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAAAAAAAAAAGAAwAAAAAAAAAAAAGAA0AAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAABAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAHAAwAAAAAAAAAAAAHAA0AAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAIAA0AAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAAAAAAAAAJAAwAAAAAAAAAAAAJAA0AAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAAAAAAAAAAKAAwAAAAAAAAAAAAKAA0AAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAALAA0AAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAAMAAwAAAAAAAAAAAAMAA0AAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAABAAAAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAAAAAAPAAAAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAQAAAAAAAAAAAAAAAQAAEAAAAAAAAAAAAQAAIAAAAAAAAAAAAQAAMAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAAQAAwAAAAAAAAAAAAQAA0AAAAAAAAAAAARAAAAAAAAAAAAAAARAAEAAAAAAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAAAAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAARAAwAAAAAAAAAAAARAA0AAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_12biv")
-
-[node name="Decals" type="Node2D" parent="." unique_id=962467063]
-
-[node name="SpawnMarker" type="Sprite2D" parent="Decals" unique_id=890575294]
-modulate = Color(0.271, 0.851, 0.949, 0.6)
-z_index = 1
-position = Vector2(-256, 224)
-scale = Vector2(3, 3)
-texture = ExtResource("3_w8l13")
-
-[node name="SwitchAPad" type="Sprite2D" parent="Decals" unique_id=1558720520]
-position = Vector2(0, 96)
-texture = ExtResource("4_l3601")
-
-[node name="SwitchBPad" type="Sprite2D" parent="Decals" unique_id=28746669]
-position = Vector2(192, 192)
-texture = ExtResource("4_l3601")
-
-[node name="TimeLockPad" type="Sprite2D" parent="Decals" unique_id=2015735878]
-position = Vector2(416, 304)
-texture = ExtResource("4_l3601")
 
 [node name="RecordingZone" type="Area2D" parent="." unique_id=1055328085 instance=ExtResource("5_qg752")]
 unique_name_in_owner = true
@@ -567,37 +562,37 @@ script = ExtResource("8_xejwr")
 position = Vector2(-128, 160)
 shape = SubResource("CircleShape2D_i43ir")
 
-[node name="@Polygon2D@4" type="Polygon2D" parent="Field0" unique_id=2080699992]
+[node name="@Sprite2D@248" type="Sprite2D" parent="Field0" unique_id=1900000002]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(-128, 160)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@5" type="CollisionShape2D" parent="Field0" unique_id=1489951393]
 position = Vector2(-96, 176)
 shape = SubResource("CircleShape2D_4ycjc")
 
-[node name="@Polygon2D@6" type="Polygon2D" parent="Field0" unique_id=140153538]
+[node name="@Sprite2D@249" type="Sprite2D" parent="Field0" unique_id=1900000003]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(-96, 176)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@7" type="CollisionShape2D" parent="Field0" unique_id=1131962822]
 position = Vector2(-64, 192)
 shape = SubResource("CircleShape2D_wbxn0")
 
-[node name="@Polygon2D@8" type="Polygon2D" parent="Field0" unique_id=754134728]
+[node name="@Sprite2D@250" type="Sprite2D" parent="Field0" unique_id=1900000004]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(-64, 192)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@9" type="CollisionShape2D" parent="Field0" unique_id=1317928549]
 position = Vector2(-32, 208)
 shape = SubResource("CircleShape2D_de4oy")
 
-[node name="@Polygon2D@10" type="Polygon2D" parent="Field0" unique_id=98222400]
+[node name="@Sprite2D@251" type="Sprite2D" parent="Field0" unique_id=1900000005]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(-32, 208)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="Field1" type="Area2D" parent="." unique_id=1619661571 instance=ExtResource("7_e33sx")]
 unique_name_in_owner = true
@@ -609,91 +604,91 @@ script = ExtResource("8_xejwr")
 position = Vector2(128, 160)
 shape = SubResource("CircleShape2D_r6w88")
 
-[node name="@Polygon2D@12" type="Polygon2D" parent="Field1" unique_id=282371420]
+[node name="@Sprite2D@252" type="Sprite2D" parent="Field1" unique_id=1900000006]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(128, 160)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@13" type="CollisionShape2D" parent="Field1" unique_id=766039050]
 position = Vector2(96, 176)
 shape = SubResource("CircleShape2D_dag4p")
 
-[node name="@Polygon2D@14" type="Polygon2D" parent="Field1" unique_id=2022016151]
+[node name="@Sprite2D@253" type="Sprite2D" parent="Field1" unique_id=1900000007]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(96, 176)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@15" type="CollisionShape2D" parent="Field1" unique_id=111605760]
 position = Vector2(64, 192)
 shape = SubResource("CircleShape2D_5japj")
 
-[node name="@Polygon2D@16" type="Polygon2D" parent="Field1" unique_id=1739344347]
+[node name="@Sprite2D@254" type="Sprite2D" parent="Field1" unique_id=1900000008]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(64, 192)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@17" type="CollisionShape2D" parent="Field1" unique_id=297327561]
 position = Vector2(32, 208)
 shape = SubResource("CircleShape2D_pyw4y")
 
-[node name="@Polygon2D@18" type="Polygon2D" parent="Field1" unique_id=554036583]
+[node name="@Sprite2D@255" type="Sprite2D" parent="Field1" unique_id=1900000009]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(32, 208)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@19" type="CollisionShape2D" parent="Field1" unique_id=807734924]
 position = Vector2(0, 224)
 shape = SubResource("CircleShape2D_l5ngs")
 
-[node name="@Polygon2D@20" type="Polygon2D" parent="Field1" unique_id=2043978765]
+[node name="@Sprite2D@256" type="Sprite2D" parent="Field1" unique_id=1900000010]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(0, 224)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@21" type="CollisionShape2D" parent="Field1" unique_id=943670772]
 position = Vector2(-32, 240)
 shape = SubResource("CircleShape2D_mf50o")
 
-[node name="@Polygon2D@22" type="Polygon2D" parent="Field1" unique_id=1118999147]
+[node name="@Sprite2D@257" type="Sprite2D" parent="Field1" unique_id=1900000011]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(-32, 240)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@23" type="CollisionShape2D" parent="Field1" unique_id=1443877649]
 position = Vector2(-64, 256)
 shape = SubResource("CircleShape2D_3p8ia")
 
-[node name="@Polygon2D@24" type="Polygon2D" parent="Field1" unique_id=336644699]
+[node name="@Sprite2D@258" type="Sprite2D" parent="Field1" unique_id=1900000012]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(-64, 256)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@25" type="CollisionShape2D" parent="Field1" unique_id=1921956236]
 position = Vector2(-96, 272)
 shape = SubResource("CircleShape2D_vas13")
 
-[node name="@Polygon2D@26" type="Polygon2D" parent="Field1" unique_id=1345151993]
+[node name="@Sprite2D@259" type="Sprite2D" parent="Field1" unique_id=1900000013]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(-96, 272)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@27" type="CollisionShape2D" parent="Field1" unique_id=449225421]
 position = Vector2(-128, 288)
 shape = SubResource("CircleShape2D_wav6t")
 
-[node name="@Polygon2D@28" type="Polygon2D" parent="Field1" unique_id=1754705995]
+[node name="@Sprite2D@260" type="Sprite2D" parent="Field1" unique_id=1900000014]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(-128, 288)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@29" type="CollisionShape2D" parent="Field1" unique_id=1048781712]
 position = Vector2(-160, 304)
 shape = SubResource("CircleShape2D_kagj3")
 
-[node name="@Polygon2D@30" type="Polygon2D" parent="Field1" unique_id=1134331856]
+[node name="@Sprite2D@261" type="Sprite2D" parent="Field1" unique_id=1900000015]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(-160, 304)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="Field2" type="Area2D" parent="." unique_id=1252992621 instance=ExtResource("7_e33sx")]
 unique_name_in_owner = true
@@ -705,91 +700,91 @@ script = ExtResource("8_xejwr")
 position = Vector2(352, 208)
 shape = SubResource("CircleShape2D_dv0gc")
 
-[node name="@Polygon2D@32" type="Polygon2D" parent="Field2" unique_id=2124561225]
+[node name="@Sprite2D@262" type="Sprite2D" parent="Field2" unique_id=1900000016]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(352, 208)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@33" type="CollisionShape2D" parent="Field2" unique_id=1088238780]
 position = Vector2(320, 224)
 shape = SubResource("CircleShape2D_o5qrx")
 
-[node name="@Polygon2D@34" type="Polygon2D" parent="Field2" unique_id=1989434047]
+[node name="@Sprite2D@263" type="Sprite2D" parent="Field2" unique_id=1900000017]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(320, 224)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@35" type="CollisionShape2D" parent="Field2" unique_id=2146205930]
 position = Vector2(288, 240)
 shape = SubResource("CircleShape2D_r5pa8")
 
-[node name="@Polygon2D@36" type="Polygon2D" parent="Field2" unique_id=1787950729]
+[node name="@Sprite2D@264" type="Sprite2D" parent="Field2" unique_id=1900000018]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(288, 240)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@37" type="CollisionShape2D" parent="Field2" unique_id=1737126998]
 position = Vector2(256, 256)
 shape = SubResource("CircleShape2D_vgpfb")
 
-[node name="@Polygon2D@38" type="Polygon2D" parent="Field2" unique_id=1797402035]
+[node name="@Sprite2D@265" type="Sprite2D" parent="Field2" unique_id=1900000019]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(256, 256)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@39" type="CollisionShape2D" parent="Field2" unique_id=1077540929]
 position = Vector2(224, 272)
 shape = SubResource("CircleShape2D_nw3sn")
 
-[node name="@Polygon2D@40" type="Polygon2D" parent="Field2" unique_id=95279141]
+[node name="@Sprite2D@266" type="Sprite2D" parent="Field2" unique_id=1900000020]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(224, 272)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@41" type="CollisionShape2D" parent="Field2" unique_id=1967076293]
 position = Vector2(192, 288)
 shape = SubResource("CircleShape2D_0arhj")
 
-[node name="@Polygon2D@42" type="Polygon2D" parent="Field2" unique_id=1778091391]
+[node name="@Sprite2D@267" type="Sprite2D" parent="Field2" unique_id=1900000021]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(192, 288)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@43" type="CollisionShape2D" parent="Field2" unique_id=1922244967]
 position = Vector2(160, 304)
 shape = SubResource("CircleShape2D_r224l")
 
-[node name="@Polygon2D@44" type="Polygon2D" parent="Field2" unique_id=1258893419]
+[node name="@Sprite2D@268" type="Sprite2D" parent="Field2" unique_id=1900000022]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(160, 304)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@45" type="CollisionShape2D" parent="Field2" unique_id=2147018805]
 position = Vector2(128, 320)
 shape = SubResource("CircleShape2D_ml21b")
 
-[node name="@Polygon2D@46" type="Polygon2D" parent="Field2" unique_id=863809674]
+[node name="@Sprite2D@269" type="Sprite2D" parent="Field2" unique_id=1900000023]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(128, 320)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@47" type="CollisionShape2D" parent="Field2" unique_id=1045298692]
 position = Vector2(96, 336)
 shape = SubResource("CircleShape2D_06kvf")
 
-[node name="@Polygon2D@48" type="Polygon2D" parent="Field2" unique_id=1454423999]
+[node name="@Sprite2D@270" type="Sprite2D" parent="Field2" unique_id=1900000024]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(96, 336)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@49" type="CollisionShape2D" parent="Field2" unique_id=752588011]
 position = Vector2(64, 352)
 shape = SubResource("CircleShape2D_nt3xp")
 
-[node name="@Polygon2D@50" type="Polygon2D" parent="Field2" unique_id=684604124]
+[node name="@Sprite2D@271" type="Sprite2D" parent="Field2" unique_id=1900000025]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(64, 352)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="Field3" type="Area2D" parent="." unique_id=2129168284 instance=ExtResource("7_e33sx")]
 unique_name_in_owner = true
@@ -801,46 +796,78 @@ script = ExtResource("8_xejwr")
 position = Vector2(256, 320)
 shape = SubResource("CircleShape2D_qko7i")
 
-[node name="@Polygon2D@52" type="Polygon2D" parent="Field3" unique_id=1372434177]
+[node name="@Sprite2D@272" type="Sprite2D" parent="Field3" unique_id=1900000026]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(256, 320)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@53" type="CollisionShape2D" parent="Field3" unique_id=454839766]
 position = Vector2(288, 336)
 shape = SubResource("CircleShape2D_fbry4")
 
-[node name="@Polygon2D@54" type="Polygon2D" parent="Field3" unique_id=1361020011]
+[node name="@Sprite2D@273" type="Sprite2D" parent="Field3" unique_id=1900000027]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(288, 336)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@55" type="CollisionShape2D" parent="Field3" unique_id=947797743]
 position = Vector2(320, 352)
 shape = SubResource("CircleShape2D_unonj")
 
-[node name="@Polygon2D@56" type="Polygon2D" parent="Field3" unique_id=508076429]
+[node name="@Sprite2D@274" type="Sprite2D" parent="Field3" unique_id=1900000028]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(320, 352)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@57" type="CollisionShape2D" parent="Field3" unique_id=303021769]
 position = Vector2(352, 368)
 shape = SubResource("CircleShape2D_e1efx")
 
-[node name="@Polygon2D@58" type="Polygon2D" parent="Field3" unique_id=2116810942]
+[node name="@Sprite2D@275" type="Sprite2D" parent="Field3" unique_id=1900000029]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(352, 368)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
 
 [node name="@CollisionShape2D@59" type="CollisionShape2D" parent="Field3" unique_id=1118486331]
 position = Vector2(384, 384)
 shape = SubResource("CircleShape2D_g4g7a")
 
-[node name="@Polygon2D@60" type="Polygon2D" parent="Field3" unique_id=2141175113]
+[node name="@Sprite2D@276" type="Sprite2D" parent="Field3" unique_id=1900000030]
+modulate = Color(1, 0.48, 0.39, 0.62)
 position = Vector2(384, 384)
-color = Color(0.851, 0.365, 0.365, 0.34)
-polygon = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
+texture = ExtResource("26_interference_field")
+
+[node name="Decals" type="Node2D" parent="." unique_id=962467063]
+
+[node name="ExitMarker" type="Sprite2D" parent="Decals" unique_id=1900000031]
+position = Vector2(320, 160)
+texture = ExtResource("27_exit_marker")
+
+[node name="RecordingTint" type="Polygon2D" parent="Decals" unique_id=1900000032]
+color = Color(0.23, 0.66, 0.72, 0.11)
+polygon = PackedVector2Array(-64, 320, -224, 320, -416, 224, -256, 144, -64, 144)
+
+[node name="RecordingBoundary" type="Line2D" parent="Decals" unique_id=1900000033]
+points = PackedVector2Array(-64, 320, -224, 320, -416, 224, -256, 144, -64, 144)
+closed = true
+width = 2.0
+default_color = Color(0.48, 0.77, 0.8, 0.7)
+
+[node name="SpawnMarker" type="Sprite2D" parent="Decals" unique_id=890575294]
+position = Vector2(-256, 224)
+texture = ExtResource("28_record_anchor")
+
+[node name="SwitchAPad" type="Sprite2D" parent="Decals" unique_id=1558720520]
+position = Vector2(0, 96)
+texture = ExtResource("4_l3601")
+
+[node name="SwitchBPad" type="Sprite2D" parent="Decals" unique_id=28746669]
+position = Vector2(192, 192)
+texture = ExtResource("4_l3601")
+
+[node name="TimeLockPad" type="Sprite2D" parent="Decals" unique_id=2015735878]
+position = Vector2(416, 304)
+texture = ExtResource("29_time_lock_plate")
 
 [node name="WallColliders" type="StaticBody2D" parent="." unique_id=1317584835]
 collision_mask = 0
@@ -1401,7 +1428,7 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@197" type="Sprite2D" parent="YSorted" unique_id=151942191]
 position = Vector2(-192, 128)
-texture = ExtResource("9_t0bvl")
+texture = ExtResource("30_wall_vent")
 offset = Vector2(0, -24)
 
 [node name="@Sprite2D@198" type="Sprite2D" parent="YSorted" unique_id=125916006]
@@ -1506,7 +1533,7 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@218" type="Sprite2D" parent="YSorted" unique_id=22769447]
 position = Vector2(288, 144)
-texture = ExtResource("9_t0bvl")
+texture = ExtResource("30_wall_vent")
 offset = Vector2(0, -24)
 
 [node name="@Sprite2D@219" type="Sprite2D" parent="YSorted" unique_id=763290196]
@@ -1611,7 +1638,7 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@239" type="Sprite2D" parent="YSorted" unique_id=239557688]
 position = Vector2(416, 368)
-texture = ExtResource("9_t0bvl")
+texture = ExtResource("30_wall_vent")
 offset = Vector2(0, -24)
 
 [node name="@Sprite2D@240" type="Sprite2D" parent="YSorted" unique_id=581541678]
@@ -1698,25 +1725,34 @@ position = Vector2(288, 176)
 collision_mask = 0
 script = ExtResource("19_gxk51")
 
+[node name="DoorIndicatorRail" type="Sprite2D" parent="YSorted" unique_id=1900000034]
+position = Vector2(288, 176)
+texture = ExtResource("31_door_indicator_rail")
+offset = Vector2(0, 7)
+
 [node name="LightA" type="Sprite2D" parent="YSorted" unique_id=1569589875]
 unique_name_in_owner = true
-position = Vector2(234, 146)
+position = Vector2(288, 176)
 texture = ExtResource("3_w8l13")
+offset = Vector2(-12, 6)
 
 [node name="LightB" type="Sprite2D" parent="YSorted" unique_id=1350537304]
 unique_name_in_owner = true
-position = Vector2(270, 146)
+position = Vector2(288, 176)
 texture = ExtResource("3_w8l13")
+offset = Vector2(-4, 6)
 
 [node name="LightC" type="Sprite2D" parent="YSorted" unique_id=485397530]
 unique_name_in_owner = true
-position = Vector2(306, 146)
+position = Vector2(288, 176)
 texture = ExtResource("3_w8l13")
+offset = Vector2(4, 6)
 
 [node name="LightD" type="Sprite2D" parent="YSorted" unique_id=878691733]
 unique_name_in_owner = true
-position = Vector2(342, 146)
+position = Vector2(288, 176)
 texture = ExtResource("3_w8l13")
+offset = Vector2(12, 6)
 
 [node name="ExitArea" type="Area2D" parent="YSorted" unique_id=337037797]
 unique_name_in_owner = true

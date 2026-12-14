@@ -6,6 +6,8 @@ extends SceneTree
 ## x10 列墙 y4..8 封死东缘侧绕——返修 3),y2 行除门格外全墙(出口行唯一入口 = 门)。
 ## 运行:godot --headless --path . -s tools/build_level_07.gd
 
+const LAB := preload("res://tools/lab_visuals.gd")
+
 const ROOM_W := 18
 const ROOM_H := 12
 const SPAWN_CELL := Vector2i(2, 9)
@@ -18,6 +20,8 @@ const SWITCH1_CELL := Vector2i(15, 6)     # 东室西北角——遮挡锥全空
 const SWITCH2_CELL := Vector2i(8, 6)      # 主悖论区 P1 内部(谜题之眼,docs/18 §3)
 const DOOR_CELL := Vector2i(8, 2)         # 门正对出口 (8,1);y2 行其余全墙封死侧向绕行
 const EXIT_CELL := Vector2i(8, 1)
+const GRATE_CELLS: Array[Vector2i] = [Vector2i(2, 6), Vector2i(4, 8), Vector2i(12, 4)]
+const VENT_CELLS: Array[Vector2i] = [Vector2i(0, 7), Vector2i(10, 6), Vector2i(17, 3)]
 static var FOOTPRINT := PackedVector2Array([Vector2(0, -16), Vector2(32, 0), Vector2(0, 16), Vector2(-32, 0)])
 
 
@@ -31,22 +35,8 @@ func _run() -> void:
 	level.set_script(load("res://scripts/level/level_07_manager.gd"))
 	level.next_scene = "res://scenes/levels/Level_08.tscn"  # 漏设 = 过关原地重玩(L4/L5 返修教训)
 
-	var tile_set := TileSet.new()
-	tile_set.tile_shape = TileSet.TILE_SHAPE_ISOMETRIC
-	tile_set.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_DOWN
-	tile_set.tile_size = Vector2i(64, 32)
-	var atlas := TileSetAtlasSource.new()
-	atlas.texture = load("res://assets/environment/floor_tile.png")
-	atlas.texture_region_size = Vector2i(64, 32)
-	atlas.create_tile(Vector2i.ZERO)
-	tile_set.add_source(atlas, 0)
-
-	var floor_layer := TileMapLayer.new()
-	floor_layer.name = "Floor"
-	floor_layer.tile_set = tile_set
-	for x in ROOM_W:
-		for y in ROOM_H:
-			floor_layer.set_cell(Vector2i(x, y), 0, Vector2i.ZERO)
+	LAB.add_backdrop(level)
+	var floor_layer := LAB.make_floor(Vector2i(ROOM_W, ROOM_H), GRATE_CELLS)
 	level.add_child(floor_layer)
 
 	# 悖论区 ×2(docs/18 §3):P2 教学凹室(主路径外)/ P1 主区(横贯回廊 6 格)
@@ -67,6 +57,7 @@ func _run() -> void:
 	var decals := Node2D.new()
 	decals.name = "Decals"
 	level.add_child(decals)
+	LAB.add_exit_marker(decals, floor_layer.map_to_local(EXIT_CELL))
 
 	# 初始记录区(南区西段,docs/17 §5.1:记录只能在此开始;R5:悖论区不覆盖记录区)
 	_add_record_zone(level, floor_layer, decals, Vector2i(1, 8), Vector2i(3, 10), SPAWN_CELL)
@@ -80,14 +71,13 @@ func _run() -> void:
 	ysorted.y_sort_enabled = true
 	level.add_child(ysorted)
 
-	var wall_tex: Texture2D = load("res://assets/environment/wall_block.png")
 	var wall_cells_set := {}
 	for cell in wall_cells:
 		wall_cells_set[cell] = true
 	for x in ROOM_W:
 		for y in ROOM_H:
 			if wall_cells_set.has(Vector2i(x, y)):
-				ysorted.add_child(_make_wall(wall_tex, floor_layer.map_to_local(Vector2i(x, y))))
+				ysorted.add_child(LAB.make_wall(floor_layer, Vector2i(x, y), VENT_CELLS))
 
 	# 相位门 ×3(返修 2:南口双门 + 东室门;联动极性由 Level07Manager 统一驱动——
 	# C1 供电 = 南口双门落下 + 东门密封,断电反之)
@@ -106,7 +96,7 @@ func _run() -> void:
 	sw1.unique_name_in_owner = true
 	sw1.position = floor_layer.map_to_local(SWITCH1_CELL)
 	ysorted.add_child(sw1)
-	var pad1 := _make_pad(floor_layer, SWITCH1_CELL, "Switch1Pad")
+	var pad1 := LAB.make_pad(floor_layer, SWITCH1_CELL, "Switch1Pad")
 	ysorted.add_child(pad1)
 	sw1.bind_pad(pad1)
 
@@ -115,7 +105,7 @@ func _run() -> void:
 	sw2.unique_name_in_owner = true
 	sw2.position = floor_layer.map_to_local(SWITCH2_CELL)
 	ysorted.add_child(sw2)
-	var pad2 := _make_pad(floor_layer, SWITCH2_CELL, "Switch2Pad")
+	var pad2 := LAB.make_pad(floor_layer, SWITCH2_CELL, "Switch2Pad")
 	ysorted.add_child(pad2)
 	sw2.bind_pad(pad2)
 
@@ -127,26 +117,19 @@ func _run() -> void:
 	ysorted.add_child(core)
 
 	# 时间记录装置(复用)
-	var device: Area2D = (load("res://scenes/mechanisms/TimeRecorderDevice.tscn") as PackedScene).instantiate()
+	var device: Area2D = (load("res://scenes/mechanisms/LabTimeRecorderDevice.tscn") as PackedScene).instantiate()
 	device.name = "TimeRecorderDevice"
 	device.unique_name_in_owner = true
 	device.position = floor_layer.map_to_local(DEVICE_CELL)
 	ysorted.add_child(device)
 
 	# 出口门(双灯:S1/S2)
-	var door: StaticBody2D = (load("res://scenes/mechanisms/SecurityDoor.tscn") as PackedScene).instantiate()
+	var door: StaticBody2D = (load("res://scenes/mechanisms/LabSecurityDoor.tscn") as PackedScene).instantiate()
 	door.name = "SecurityDoor"
 	door.unique_name_in_owner = true
 	door.position = floor_layer.map_to_local(DOOR_CELL)
 	ysorted.add_child(door)
-	var door_pos := floor_layer.map_to_local(DOOR_CELL)
-	for i in 2:
-		var light := Sprite2D.new()
-		light.name = ["Light1", "Light2"][i]
-		light.unique_name_in_owner = true
-		light.texture = load("res://assets/mechanisms/light_dot.png")
-		light.position = door_pos + Vector2(-18 + 36 * i, -30)
-		ysorted.add_child(light)
+	LAB.add_door_indicators(ysorted, door.position, ["Light1", "Light2"])
 
 	# 出口触发区(手搭:单格 44×20,防泄漏邻格;不改 ExitArea.tscn 实例)
 	var exit := Area2D.new()
@@ -190,13 +173,14 @@ func _run() -> void:
 	_assign_owner(level, level)
 	var packed := PackedScene.new()
 	var err := packed.pack(level)
+	level.free()
 	if err != OK:
 		push_error("pack failed: %s" % err)
 		quit(1)
 		return
 	err = ResourceSaver.save(packed, "res://scenes/levels/Level_07.tscn")
 	print("Level_07.tscn saved, err=", err)
-	quit()
+	quit(0 if err == OK else 1)
 
 
 ## 周界(完整)+ 密封块:西储 x1..7,y4..7 / 东块 x14..16,y1..5 / y4 行 x10..13 +
@@ -257,30 +241,7 @@ func _add_record_zone(level: Node2D, floor_layer: TileMapLayer, decals: Node2D, 
 	zone.add_child(cs)
 	zone.position = center
 	level.add_child(zone)
-	var marker := Sprite2D.new()
-	marker.name = "SpawnMarker"
-	marker.texture = load("res://assets/mechanisms/light_dot.png")
-	marker.scale = Vector2(3, 3)
-	marker.modulate = Color(0.271, 0.851, 0.949, 0.6)
-	marker.z_index = 1
-	marker.position = floor_layer.map_to_local(spawn_cell)
-	decals.add_child(marker)
-
-
-func _make_pad(floor_layer: TileMapLayer, cell: Vector2i, pad_name: String) -> Sprite2D:
-	var pad := Sprite2D.new()
-	pad.name = pad_name
-	pad.texture = load("res://assets/mechanisms/switch_pad.png")
-	pad.position = floor_layer.map_to_local(cell)
-	return pad
-
-
-func _make_wall(tex: Texture2D, pos: Vector2) -> Sprite2D:
-	var sprite := Sprite2D.new()
-	sprite.texture = tex
-	sprite.position = pos
-	sprite.offset = Vector2(0, -24)
-	return sprite
+	LAB.add_record_markings(decals, floor_layer, Rect2(center - size / 2.0, size), spawn_cell)
 
 
 ## 只给无主节点设置 owner(docs/03 §1:防影子副本)

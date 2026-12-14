@@ -2,6 +2,8 @@ extends SceneTree
 ## 构建 Level_03.tscn(T-E,docs/12 §3):14×10;三翼三路线;时间锁 + 三灯 AND 门;回声上限 3。
 ## 运行:godot --headless --path . -s tools/build_level_03.gd
 
+const LAB := preload("res://tools/lab_visuals.gd")
+
 const ROOM_W := 14
 const ROOM_H := 10
 const DOOR_CELL := Vector2i(7, 1)
@@ -10,6 +12,8 @@ const SWITCH_B_CELL := Vector2i(11, 4)
 const LOCK_CELL := Vector2i(6, 3)
 const SPAWN_CELL := Vector2i(7, 8)
 const EXIT_CELL := Vector2i(7, 0)
+const GRATE_CELLS: Array[Vector2i] = [Vector2i(3, 6), Vector2i(10, 7), Vector2i(4, 1)]
+const VENT_CELLS: Array[Vector2i] = [Vector2i(0, 4), Vector2i(10, 2)]
 static var FOOTPRINT := PackedVector2Array([Vector2(0, -16), Vector2(32, 0), Vector2(0, 16), Vector2(-32, 0)])
 
 
@@ -21,29 +25,17 @@ func _run() -> void:
 	var level := Node2D.new()
 	level.name = "Level_03"
 	level.set_script(load("res://scripts/level/level_03_manager.gd"))
+	level.next_scene = "res://scenes/levels/Level_04.tscn"
 
-	var tile_set := TileSet.new()
-	tile_set.tile_shape = TileSet.TILE_SHAPE_ISOMETRIC
-	tile_set.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_DOWN
-	tile_set.tile_size = Vector2i(64, 32)
-	var atlas := TileSetAtlasSource.new()
-	atlas.texture = load("res://assets/environment/floor_tile.png")
-	atlas.texture_region_size = Vector2i(64, 32)
-	atlas.create_tile(Vector2i.ZERO)
-	tile_set.add_source(atlas, 0)
-
-	var floor_layer := TileMapLayer.new()
-	floor_layer.name = "Floor"
-	floor_layer.tile_set = tile_set
-	for x in ROOM_W:
-		for y in ROOM_H:
-			floor_layer.set_cell(Vector2i(x, y), 0, Vector2i.ZERO)
+	LAB.add_backdrop(level)
+	var floor_layer := LAB.make_floor(Vector2i(ROOM_W, ROOM_H), GRATE_CELLS)
 	level.add_child(floor_layer)
 
 	# 地面贴花层(平底物件:开关底座等,恒在角色之下)
 	var decals := Node2D.new()
 	decals.name = "Decals"
 	level.add_child(decals)
+	LAB.add_exit_marker(decals, floor_layer.map_to_local(EXIT_CELL))
 
 	# 墙体:周界(北缘扣除出口格)+ 门侧翼 + 路线造型短墙 + 出口背后虚拟格
 	var wall_cells: Array[Vector2i] = []
@@ -64,7 +56,6 @@ func _run() -> void:
 	ysorted.y_sort_enabled = true
 	level.add_child(ysorted)
 
-	var wall_tex: Texture2D = load("res://assets/environment/wall_block.png")
 	var wall_cells_set := {}
 	for cell in wall_cells:
 		wall_cells_set[cell] = true
@@ -72,7 +63,7 @@ func _run() -> void:
 		for y in ROOM_H:
 			var c := Vector2i(x, y)
 			if wall_cells_set.has(c) and not (y == -1):
-				ysorted.add_child(_make_wall(wall_tex, floor_layer.map_to_local(c)))
+				ysorted.add_child(LAB.make_wall(floor_layer, c, VENT_CELLS))
 
 	# 机关:双压力开关 + 时间锁 + 安全门(三灯);底座贴花入地面层
 	var sw_a: Area2D = (load("res://scenes/mechanisms/PressureSwitch.tscn") as PackedScene).instantiate()
@@ -81,10 +72,7 @@ func _run() -> void:
 	sw_a.position = floor_layer.map_to_local(SWITCH_A_CELL)
 	ysorted.add_child(sw_a)
 
-	var sw_a_pad := Sprite2D.new()
-	sw_a_pad.name = "SwitchAPad"
-	sw_a_pad.texture = load("res://assets/mechanisms/switch_pad.png")
-	sw_a_pad.position = floor_layer.map_to_local(SWITCH_A_CELL)
+	var sw_a_pad := LAB.make_pad(floor_layer, SWITCH_A_CELL, "SwitchAPad")
 	decals.add_child(sw_a_pad)
 	sw_a.bind_pad(sw_a_pad)
 
@@ -94,10 +82,7 @@ func _run() -> void:
 	sw_b.position = floor_layer.map_to_local(SWITCH_B_CELL)
 	ysorted.add_child(sw_b)
 
-	var sw_b_pad := Sprite2D.new()
-	sw_b_pad.name = "SwitchBPad"
-	sw_b_pad.texture = load("res://assets/mechanisms/switch_pad.png")
-	sw_b_pad.position = floor_layer.map_to_local(SWITCH_B_CELL)
+	var sw_b_pad := LAB.make_pad(floor_layer, SWITCH_B_CELL, "SwitchBPad")
 	decals.add_child(sw_b_pad)
 	sw_b.bind_pad(sw_b_pad)
 
@@ -107,28 +92,18 @@ func _run() -> void:
 	lock.position = floor_layer.map_to_local(LOCK_CELL)
 	ysorted.add_child(lock)
 
-	var lock_pad := Sprite2D.new()
-	lock_pad.name = "TimeLockPad"
-	lock_pad.texture = load("res://assets/mechanisms/switch_pad.png")
-	lock_pad.position = floor_layer.map_to_local(LOCK_CELL)
+	var lock_pad := LAB.make_pad(floor_layer, LOCK_CELL, "TimeLockPad", LAB.TIME_LOCK_PLATE)
 	decals.add_child(lock_pad)
 	lock.bind_pad(lock_pad)
 
-	var door: StaticBody2D = (load("res://scenes/mechanisms/SecurityDoor.tscn") as PackedScene).instantiate()
+	var door: StaticBody2D = (load("res://scenes/mechanisms/LabSecurityDoor.tscn") as PackedScene).instantiate()
 	door.name = "SecurityDoor"
 	door.unique_name_in_owner = true
 	door.position = floor_layer.map_to_local(DOOR_CELL)
 	ysorted.add_child(door)
 
 	# 三指示灯(关卡层驱动)
-	var door_pos := floor_layer.map_to_local(DOOR_CELL)
-	for i in 3:
-		var light := Sprite2D.new()
-		light.name = ["LightA", "LightB", "LightC"][i]
-		light.unique_name_in_owner = true
-		light.texture = load("res://assets/mechanisms/light_dot.png")
-		light.position = door_pos + Vector2(-36 + 36 * i, -30)
-		ysorted.add_child(light)
+	LAB.add_door_indicators(ysorted, door.position, ["LightA", "LightB", "LightC"])
 
 	# 出口触发区
 	var exit: Area2D = (load("res://scenes/mechanisms/ExitArea.tscn") as PackedScene).instantiate()
@@ -163,21 +138,14 @@ func _run() -> void:
 	_assign_owner(level, level)
 	var packed := PackedScene.new()
 	var err := packed.pack(level)
+	level.free()
 	if err != OK:
 		push_error("pack failed: %s" % err)
 		quit(1)
 		return
 	err = ResourceSaver.save(packed, "res://scenes/levels/Level_03.tscn")
 	print("Level_03.tscn saved, err=", err)
-	quit()
-
-
-func _make_wall(tex: Texture2D, pos: Vector2) -> Sprite2D:
-	var sprite := Sprite2D.new()
-	sprite.texture = tex
-	sprite.position = pos
-	sprite.offset = Vector2(0, -24)
-	return sprite
+	quit(0 if err == OK else 1)
 
 
 ## 只给无主节点设置 owner(docs/03 §1:防影子副本)

@@ -4,7 +4,7 @@ extends Area2D
 ## auto_off_seconds > 0 时到期自动回 OFF(「重复的实验」,E-54)。
 ## 玩家与回声触发完全同效(E-53):玩家经 PlayerController E 交互调用 toggle(),
 ## 回声经记录 events 重放调用 toggle()——本机关不区分触发者。
-## 视觉为占位表现:机身方块 + 指示灯,ON 亮黄 / OFF 暗灰。
+## 金属机身保持可见，中央能量柱以亮黄和暗灰区分通电状态。
 
 signal core_toggled(on: bool)
 signal player_nearby  # 首次靠近(教学提示钩子,force_reset 重武装)
@@ -21,7 +21,6 @@ var _remaining := 0.0
 var _hint_shown := false
 
 @onready var _proximity: Area2D = %Proximity
-@onready var _body_sprite: Sprite2D = %Body
 @onready var _core_light: Sprite2D = %CoreLight
 
 
@@ -67,7 +66,6 @@ func _on_proximity_entered(body: Node2D) -> void:
 
 
 func _apply_visual() -> void:
-	_body_sprite.modulate = COLOR_ON if is_on else COLOR_OFF
 	_core_light.modulate = COLOR_ON if is_on else COLOR_OFF
 
 
@@ -77,7 +75,6 @@ func _physics_process(delta: float) -> void:
 	_remaining -= delta
 	if _remaining <= BLINK_FROM:
 		var lit := fmod(_remaining, 0.5) < 0.25
-		_body_sprite.modulate = COLOR_ON if lit else COLOR_OFF
 		_core_light.modulate = COLOR_ON if lit else COLOR_OFF
 	if _remaining <= 0.0:
 		set_on(false)  # 到期自动回 OFF(E-54):门条件经 core_toggled 当刻重估
