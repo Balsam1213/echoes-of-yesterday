@@ -9,7 +9,7 @@
 
 ![Engine](https://img.shields.io/badge/engine-Godot%204.7.2-478CBF?logo=godotengine&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.4-2EA043)
+![Version](https://img.shields.io/badge/version-0.5-2EA043)
 ![Content](https://img.shields.io/badge/内容-三章%20%2F%208%20关-8957E5)
 ![CI](https://github.com/Balsam1213/echoes-of-yesterday/actions/workflows/ci.yml/badge.svg)
 
@@ -76,9 +76,7 @@
 
 ## 下载与运行
 
-当前 Windows 下载包为 v0.4。上图中的新美术可通过源码运行体验。
-
-1. 从 [**最新 Release**](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest) 下载 `EchoesOfYesterday_Chapter3_v0.1.zip`。
+1. 从 [**v0.5 Release**](https://github.com/Balsam1213/echoes-of-yesterday/releases/tag/chapter3-v0.2) 下载 `EchoesOfYesterday_chapter3-v0.2.zip`，即可游玩带新美术的完整八关。
 2. 解压后双击 `EchoesOfYesterday.exe`(Windows 10/11 64 位,无需安装)。
 3. 若 Windows SmartScreen 提示"无法识别的应用":本构建未购买代码签名证书——点击**更多信息 → 仍要运行**。zip 内附完整 `操作说明.txt`(含轻度剧透的分关提示)。
 

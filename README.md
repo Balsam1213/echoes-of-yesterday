@@ -9,7 +9,7 @@
 
 ![Engine](https://img.shields.io/badge/engine-Godot%204.7.2-478CBF?logo=godotengine&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.4-2EA043)
+![Version](https://img.shields.io/badge/version-0.5-2EA043)
 ![Content](https://img.shields.io/badge/campaign-3%20chapters%20%2F%208%20levels-8957E5)
 ![CI](https://github.com/Balsam1213/echoes-of-yesterday/actions/workflows/ci.yml/badge.svg)
 
@@ -76,9 +76,7 @@ Level names: 1 First Echo · 2 Double Action · 3 Different Paths · 4 Time Inte
 
 ## Download & play
 
-The current Windows download is v0.4. To play the updated artwork shown above, run the project from source.
-
-1. Grab `EchoesOfYesterday_Chapter3_v0.1.zip` from the [**latest release**](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest).
+1. Download `EchoesOfYesterday_chapter3-v0.2.zip` from the [**v0.5 release**](https://github.com/Balsam1213/echoes-of-yesterday/releases/tag/chapter3-v0.2) to play all eight levels with the updated artwork.
 2. Unzip and run `EchoesOfYesterday.exe` (Windows 10/11 64-bit, nothing to install).
 3. If Windows SmartScreen warns about an unrecognized app: this build is not code-signed — click **More info → Run anyway**. Full details are in `操作说明.txt` inside the zip (Chinese, with per-level hints).
 
