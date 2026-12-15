@@ -14,7 +14,7 @@
 | --- | --- |
 | `scenes/levels/` | `Level_01.tscn` 至 `Level_11.tscn` |
 | `scenes/{player,echo,mechanisms,ui}/` | 玩家、回声、机关、UI 场景 |
-| `scripts/` | 与 scenes 同构，`core/` 包含 GameEvents、SaveManager 和 AudioManager |
+| `scripts/` | `core/` 包含 GameEvents 和 AudioManager，`save/` 包含 SaveManager |
 | `assets/environment/lab/` | 全关卡共用的墙面、地板、机关与区域贴图 |
 | `tools/` | 构建与测试脚本(关卡构建/冒烟/回归/泄漏探针) |
 | `export_presets.cfg` | Windows 导出配置(嵌入 PCK 单文件) |
@@ -31,4 +31,4 @@ timeout 90 godot --headless --path . -s tools/build_level_07.gd
 timeout 600 godot --path . -s tools/smoke_level07.gd
 ```
 
-GitHub CI 运行四套回归、十一关冒烟和第七关密封审计。尾声三关由 `tools/build_epilogue.gd` 生成。回归和冒烟使用窗口模式。
+GitHub CI 运行 14 套检查，包括四套回归、主线八关冒烟、覆盖整段尾声的一套冒烟，以及第 7 关密封审计。尾声三关由 `tools/build_epilogue.gd` 生成。回归和冒烟使用窗口模式。

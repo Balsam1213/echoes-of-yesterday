@@ -20,9 +20,10 @@ timeout 150 godot --path EchoesOfYesterday -s tools/regression_m5.gd
 timeout 150 godot --path EchoesOfYesterday -s tools/regression_m6.gd
 timeout 150 godot --path EchoesOfYesterday -s tools/smoke_screenshot.gd
 timeout 150 godot --path EchoesOfYesterday -s tools/smoke_level0X.gd
+timeout 600 godot --path EchoesOfYesterday -s tools/smoke_epilogue.gd
 ```
 - regression_m5 覆盖 TC-09/16/17/18/19/20/21/47;regression_m6 覆盖 TC-48a/b/c、TC-49、TC-61a—d、E-54a/b、E-55、E-59a/b;
-- 冒烟走完整通关剧本 + **推进断言**(`current_scene` 变化:L2→L3→…→L6→LevelSelect),状态打印含 `pos/sw/door/echoes`、`NOTIFY`(教学与提示)、`replay done: N frames, max_pos_err`(恒 0.000)。
+- 冒烟走完整通关路线并断言 `current_scene` 变化。第 1–7 关通关后进入下一关，第 8 关完成后返回选关。尾声从第 9 关推进至第 11 关，再返回选关。状态打印包括 `pos/sw/door/echoes`、`NOTIFY` 和回放位置误差。
 
 ## 编写/扩展用例的规则
 
