@@ -1,42 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/echo/echo_controller.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/characters/player_idle.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/characters/player_walk_0.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/characters/player_walk_1.png" id="4"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/researcher_frames.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/player/researcher_sprite.gd" id="3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_echo"]
 radius = 6.0
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_echo"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4")
-}],
-"loop": true,
-"name": &"walk",
-"speed": 6.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2")
-}],
-"loop": true,
-"name": &"interact",
-"speed": 5.0
-}]
 
 [node name="Echo" type="CharacterBody2D"]
 collision_layer = 4
@@ -52,5 +21,7 @@ shape = SubResource("CircleShape2D_echo")
 unique_name_in_owner = true
 modulate = Color(0.271, 0.851, 0.949, 0.6)
 position = Vector2(0, -24)
-sprite_frames = SubResource("SpriteFrames_echo")
-animation = &"idle"
+sprite_frames = ExtResource("2")
+animation = &"idle_down"
+autoplay = "idle_down"
+script = ExtResource("3")

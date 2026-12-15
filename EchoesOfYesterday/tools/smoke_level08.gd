@@ -283,7 +283,12 @@ func _run() -> void:
 		print("FAIL: menu should list 8 levels, got ", btns.get_child_count() if btns else -1)
 		_finish(1)
 		return
-	print("PASS advance_select: chapter end -> LevelSelect with 8 levels")
+	var epilogue: Node = current_scene.get_node("%EpilogueButtons")
+	if epilogue.get_child_count() != 3 or epilogue.get_child(0).disabled:
+		print("FAIL: level 8 should unlock the first epilogue entry")
+		_finish(1)
+		return
+	print("PASS advance_select: chapter end -> LevelSelect, level 9 unlocked")
 	_finish(0)
 
 

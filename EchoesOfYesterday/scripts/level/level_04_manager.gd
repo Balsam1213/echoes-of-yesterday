@@ -12,7 +12,6 @@ const LIGHT_OFF := Color(0.35, 0.38, 0.42, 1.0)
 
 var _sync_timer := 0.0
 var _t41_shown := false
-var _t42_shown := false
 var _t44_timer := -1.0   # <0 未武装;>=0 倒计时中
 var _t44_shown := false
 
@@ -77,9 +76,6 @@ func _update_door() -> void:
 
 func _on_echo_dissolved(echo: Node2D) -> void:
 	_echo_mgr.dissolve(echo)
-	if not _t42_shown:
-		_t42_shown = true
-		GameEvents.notify_requested.emit(UIText.T42_DISSOLVED)
 	_update_door()  # 消散的回声可能正压着机关,状态当刻重估(E-43)
 
 
@@ -97,7 +93,6 @@ func _on_reset_extra() -> void:
 	_door.force_reset()
 	_sync_timer = 0.0
 	_t41_shown = false
-	_t42_shown = false
 	_t44_timer = -1.0
 	_t44_shown = false
 	_update_door()

@@ -48,6 +48,7 @@ func set_on(on: bool) -> void:
 		_remaining = auto_off_seconds
 		GameEvents.notify_requested.emit(UIText.T53_TRIAL % int(ceil(auto_off_seconds)))
 	_apply_visual()
+	GameEvents.mechanism_cue.emit(GameEvents.MechanismCue.CORE_ON if is_on else GameEvents.MechanismCue.CORE_OFF)
 	core_toggled.emit(is_on)
 
 

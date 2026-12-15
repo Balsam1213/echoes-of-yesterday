@@ -4,7 +4,7 @@ extends Node2D
 ## 子类定制点:_level_id()(存档与文案)、_on_ready()(接线与开场提示)、_on_reset_extra()(机关 force_reset 与教学状态复位)。
 ## 接线规则:机关↔门/指示灯的信号连接由子类在本场景内完成;条件组合归关卡层(docs/02 §7)。
 
-@export var next_scene := ""  # 通关后进入的场景路径;空 = 原地重玩(章节末关)
+@export var next_scene := ""  # 通关后进入的场景路径，空时返回选关
 
 enum State { INTRO, PLAY, COMPLETE }
 
@@ -24,12 +24,17 @@ func _ready() -> void:
 	GameEvents.level_reset_requested.connect(_on_level_reset_requested)
 	_on_ready()
 	_state = State.PLAY
+	GameEvents.echo_count_changed.emit(_echo_mgr.echo_count(), _echo_mgr.max_echoes)
 	GameEvents.level_started.emit(_level_id())
 
 
 func _physics_process(_delta: float) -> void:
 	if _state == State.PLAY and Input.is_action_just_pressed("reset_room"):
 		reset_room()
+
+
+func _exit_tree() -> void:
+	GameEvents.level_left.emit()
 
 
 ## 子类覆盖:关卡编号(存档与完成文案选择)
@@ -49,11 +54,13 @@ func _on_reset_extra() -> void:
 
 ## Backspace 全量复位(docs/02 §8.2 四步;顺序勿变)
 func reset_room() -> void:
+	GameEvents.room_resetting.emit(true)
 	_echo_mgr.clear_all()
 	_player.recorder.clear_all()
 	_on_reset_extra()
 	_player.reset_to(_spawn_position)
 	_state = State.PLAY
+	GameEvents.room_resetting.emit(false)
 
 
 func _on_exit_entered() -> void:

@@ -13,7 +13,6 @@ const LIGHT_ON := Color(0.957, 0.827, 0.369, 1.0)
 const LIGHT_OFF := Color(0.35, 0.38, 0.42, 1.0)
 
 var _t71_shown := false
-var _t72_shown := false
 var _t73_shown := false
 var _t74_shown := false
 var _t51_shown := false
@@ -76,10 +75,7 @@ func _update_door() -> void:
 
 
 func _on_paradox(echo: Node2D) -> void:
-	_echo_mgr.dissolve(echo)
-	if not _t72_shown:
-		_t72_shown = true
-		GameEvents.notify_requested.emit(UIText.T72_PARADOX)
+	_echo_mgr.dissolve(echo, GameEvents.DissolveCause.PARADOX)
 	_update_door()  # 消散可致 S1/S2 缺员退行(E-79)
 
 
@@ -119,7 +115,6 @@ func _on_reset_extra() -> void:
 	_field_sandbox.force_reset()
 	_sync_gates()  # E-76:重置复位 C1 OFF 初始态(南落东封)
 	_t71_shown = false
-	_t72_shown = false
 	_t73_shown = false
 	_t74_shown = false
 	_t51_shown = false

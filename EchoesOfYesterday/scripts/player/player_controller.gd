@@ -15,7 +15,7 @@ signal interacted(target: Node2D)
 ## 关卡边界(像素,世界坐标);size 为 ZERO 表示不限制。由关卡场景或构建工具设置。
 @export var camera_limit_rect: Rect2i = Rect2i()
 
-@onready var _sprite: AnimatedSprite2D = %Sprite
+@onready var _sprite: ResearcherSprite = %Sprite
 @onready var _camera: Camera2D = %Camera
 @onready var recorder: TimeRecorder = %TimeRecorder
 
@@ -33,7 +33,7 @@ func _ready() -> void:
 	add_to_group("player")
 	add_to_group("echo_trigger")  # 机关触发身份:压力开关/门洞检测均识别此组(docs/03 §4)
 	_apply_camera_limits()
-	_sprite.play(anim_state)
+	_sprite.show_pose(anim_state, direction)
 
 
 func _physics_process(delta: float) -> void:
@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 		_try_interact()
 
 	_update_anim_state(input_dir)
-	_sprite.play(anim_state)
+	_sprite.show_pose(anim_state, direction)
 
 
 ## 动画状态机:idle / walk / interact(interact 进行中优先)
@@ -89,7 +89,7 @@ func reset_to(pos: Vector2) -> void:
 	direction = Vector2.DOWN
 	_interact_timer = 0.0
 	anim_state = "idle"
-	_sprite.play("idle")
+	_sprite.show_pose(anim_state, direction)
 
 
 func _apply_camera_limits() -> void:

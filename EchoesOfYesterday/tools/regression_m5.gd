@@ -93,12 +93,14 @@ func _run() -> void:
 	pe.action = &"pause"
 	pe.pressed = true
 	Input.parse_input_event(pe)
+	Input.flush_buffered_events()
 	await _frames(3)
 	_check("TC-21a", paused)
 	var pe2 := InputEventAction.new()
 	pe2.action = &"pause"
 	pe2.pressed = true
 	Input.parse_input_event(pe2)
+	Input.flush_buffered_events()
 	await _frames(3)
 	_check("TC-21b", not paused)
 

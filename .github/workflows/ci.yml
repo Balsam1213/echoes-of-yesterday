@@ -22,6 +22,7 @@ jobs:
           - regression_m5
           - regression_m6
           - regression_m7
+          - regression_v06
           - smoke_screenshot
           - smoke_level02
           - smoke_level03
@@ -30,6 +31,7 @@ jobs:
           - smoke_level06
           - smoke_level07
           - smoke_level08
+          - smoke_epilogue
           - audit_seal_l7
     defaults:
       run:
@@ -52,7 +54,11 @@ jobs:
 
       - name: 🧑‍🔬 Run suite ${{ matrix.suite }}
         run: |
-          timeout 600 godot --path EchoesOfYesterday -s "tools/${{ matrix.suite }}.gd"
+          set -o pipefail
+          timeout 600 godot --path EchoesOfYesterday -s "tools/${{ matrix.suite }}.gd" 2>&1 | tee suite.log
+          if grep -Eq 'SCRIPT ERROR|Error calling from signal' suite.log; then
+            exit 1
+          fi
 
   # 汇总门禁:分支保护「Require status checks」只选这一个稳定检查名(ci-gate),
   # 以后增删 matrix 套件无需回头改保护规则。tests 失败/取消时本 job 为 skipped
