@@ -17,6 +17,12 @@
 
 ---
 
+## 2026-12-15 | 核对 Windows v0.7 发布文档
+
+- 确认 `chapter3-v0.4` 包含中英文 README、随包说明、尾声设计、变更日志和开发日志。Windows 发布提交的 14 套自动检查通过，发布工作流验证 EXE 启动并上传 ZIP。[发布页面](https://github.com/Balsam1213/echoes-of-yesterday/releases/tag/chapter3-v0.4)
+- 补齐开发入口、关卡设计和验收清单中遗漏的尾声及发布信息。核对游戏操作说明中的记录起点和放行关系。
+- 人工补测继续记录首次游玩用时、静音可读性和 Windows 实机帧率。
+
 ## 2026-12-15 | 准备发布 Windows v0.7
 
 - 用 Godot 4.7.2 的官方模板导出 Windows x64 运行包。校验 ZIP，并在 Wine 中确认可启动和显示第一关。使用包内资源跑通尾声三关的自动测试。

@@ -44,23 +44,24 @@ Replays are driven by a fixed 60 Hz physics tick, so they are deterministic rega
 ## Features
 
 - **Deterministic time replay** — echoes re-run recorded movement *and* recorded interactions (E-presses) on the same frames they happened, at 60 Hz physics timing.
-- **Up to three echoes at once**, capped per level (1 → 2 → 3) and all spawning from the recording zone — echoes are a shared resource you have to schedule.
-- **12 mechanisms** across the campaign: pressure switches, security doors, time locks, interference fields, pulse pads, energy cores, toggle barriers, sequence gates, recording zones, phase gates, paradox fields — plus per-level aggregation logic (co-presence windows, sequence validation, multi-condition final doors).
+- **Up to three echoes at once.** The limit varies by level, and each echo spawns where its recording began.
+- **Mechanisms across the campaign and epilogue** include pressure switches, security doors, time locks, interference fields, pulse pads, energy cores, toggle barriers, sequence gates, recording zones, phase gates, paradox fields, waiting stations, and release plates. Individual levels combine them into timed windows, ordered sequences, and doors that require several conditions.
 - **Escalating puzzle grammar**: route planning → launch timing → multi-echo scheduling → and finally *presence scheduling*: in a paradox field, you and your past cannot share the same space — someone has to wait.
 - **Visible, teachable failure**: echoes shatter in interference fields, dissolve in paradox fields, and get rejected by sequence gates — every rule is taught by letting you safely break it. No hidden passwords, no pixel hunts.
 - **Trajectory afterglow** — every replay leaves a faint trace you can measure against.
 - **Recording and replay feedback** — four-direction character animation, distinct cues for important actions, and on-screen countdowns for the time lock and the finale's blackout window.
-- **Lab audio** — a quiet ambience loop across the campaign, with independent sound-effect and ambience volume controls in the pause menu.
+- **Lab audio** — all eleven levels share a quiet ambience loop. The pause menu has separate controls for sound effects and ambience.
 - **Progress-friendly level select** — replay anything you have completed, or jump straight back to your furthest reached level; progress is autosaved.
 - **Hand-authored isometric rooms** (diamond-down 64×32 grid) with Y-sorted cubes, camera limits, and a 640×360 pixel-art presentation.
 
-## The three chapters
+## Chapters and epilogue
 
 | Chapter | Levels | New mechanics | Puzzle focus |
 | --- | --- | --- | --- |
 | **I · Awakening** (苏醒) | 1–3 | Recording/echoes, pressure switch, security door, time lock | The core loop; holding switches with echoes; 10-second time-lock sprints |
 | **II · Time Anomaly** (时间异常) | 4–6 | Interference fields, pulse pads, energy cores, toggle barriers, sequence gates | Route planning around hazards; instant-trigger pads; recorded interactions; order-sensitive mechanisms; multi-echo scheduling |
 | **III · Echoes of Yesterday** (昨日回声) | 7–8 | Phase gates, paradox fields, core-driven phase locks, dual countdown finale | Presence scheduling — you and your past cannot share the same space; firing echoes from the *other* side; a 10-second blackout × 10-second time-lock final sprint |
+| **Epilogue** (下一次记录) | 9–11 | Waiting stations and release plates | Pause echoes along their routes and coordinate their release across corridors |
 
 Level names: 1 First Echo · 2 Double Action · 3 Different Paths · 4 Time Interference · 5 The Repeated Experiment · 6 The Runaway Zone · 7 The Phase Corridor · 8 The Echo of Yesterday.
 
@@ -69,7 +70,7 @@ Level names: 1 First Echo · 2 Double Action · 3 Different Paths · 4 Time Inte
 | Key | Action |
 | --- | --- |
 | `W A S D` | Move (8 directions) |
-| `R` | Start / stop recording (30 s max, start inside the recording zone) |
+| `R` | Start / stop recording (30 s max). Start inside the recording zone in levels 4–11. |
 | `Space` | Replay the latest recording as an echo |
 | `X` | Delete the newest echo |
 | `E` | Interact (energy cores and similar) |

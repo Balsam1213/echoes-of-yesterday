@@ -12,12 +12,12 @@ description: >
 # 《昨日回声》开发规范(echoes-of-yesterday-dev)
 
 Godot 4.x 等距像素解谜游戏,核心机制:**时间记录(R)→ 回声回放(空格)→ 自我协作**。
-当前进度为三章八关。Windows v0.5（`chapter3-v0.2`）包含全关卡美术更新。v0.6 源码加入四向角色动画、游戏音频与实时 HUD 反馈。v0.7 加入选关解锁的尾声第 9—11 关，等待台和放行关系见 docs/20。
-源码中的八关共用实验室环境贴图。使用 `tools/lab_visuals.gd` 接入墙面、地板、记录区和通用机关贴图。机关与危险区的视觉规则见 docs/04。
-第一章(第 1—3 关):回声上限 1/2/3、压力开关/安全门/时间锁;第二章(第 4—6 关):干扰场/脉冲板/能量核心/联动桥/序列门 + 初始记录区 + 关卡选择菜单;第三章(第 7—8 关,docs/17—19):悖论区/相位门 + 时空在场调度(全游戏 8 关收官)。
-仓库布局:`docs/`(上位文档 00—19)、`logs/`(devlog/changelog/issues)、`EchoesOfYesterday/`(Godot 工程)、`tools/`(构建与测试脚本)。
+Windows v0.7（`chapter3-v0.4`）已发布，包含三章主线八关和尾声三关。完成第 8 关后从选关菜单进入第 9–11 关。所有关卡共用四向角色动画、游戏音频、实时 HUD 反馈和实验室环境贴图。
+使用 `tools/lab_visuals.gd` 接入墙面、地板、记录区和通用机关贴图。机关与危险区的视觉规则见 docs/04。
+第一章（第 1–3 关）引入压力开关、安全门和时间锁。第二章（第 4–6 关）加入干扰场、脉冲板、能量核心、联动桥、序列门、初始记录区和关卡选择。第三章（第 7–8 关）引入悖论区、相位门和在场调度。尾声（第 9–11 关）加入回声等待台和放行板，见 docs/20。
+仓库包含 `docs/`（上位文档 00–20）、`logs/`（devlog、changelog、issues）及 `EchoesOfYesterday/`（Godot 工程，构建与测试脚本位于其 `tools/` 下）。
 
-本技能是**操作入口**;`docs/00—19` 是上位文档,冲突时以 docs 为准(docs/00 §2.4)。
+本技能是开发入口。`docs/00–20` 为上位文档，优先级见 docs/00 §2.4。
 
 ## 硬规则(每条都有一次返修教训,违反即返修)
 
@@ -74,7 +74,7 @@ Godot 4.x 等距像素解谜游戏,核心机制:**时间记录(R)→ 回声回�
 - 记录 `TimeRecorder`(Player 子节点 `%TimeRecorder`):`recording`(最近已完成记录)、`is_recording`、`clear_all()` / `discard_buffer()`;**起录门控**(区外按 R 提示不开始)、**完成回原位**;帧结构 `{t, pos, dir, anim, events}`,events 记录 `{type:"interact", target:NodePath}`
 - 回声 `EchoController`(层3,逐帧赋位回放、末帧停留、**events 帧重执行 target.toggle()**)+ `EchoManager`(`max_echoes` 逐关配置、`dissolve(echo)` 干扰消散注销、轨迹残影)
 - 机关:PressureSwitch / SecurityDoor / TimeRecorderDevice / ExitArea / TimeLockSwitch(倒计时,靠近文案可覆写) / **InterferenceField**(干扰场,格心判定圆 r8) / **PulsePad**(瞬踩 0.5s 固定窗) / **EnergyCore**(E 交互 toggle,auto_off_seconds) / **ToggleBarrier**(升降桥,升起防夹) / **RecordingZone**(初始记录区) / **ParadoxField**(悖论区,玩家∧回声同场→区内回声全消散,E-71) / **PhaseGate**(相位门,set_phased 双态,实体止步回声恒穿,E-75/76)——契约见 [references/mechanisms.md](references/mechanisms.md)
-- 关卡:`LevelManagerBase` 基类(`next_scene` 推进链/状态机/重置四步;next_scene 为空=章末→任意键打开关卡选择)→ `Level01…08Manager`;构建脚本 `tools/build_level_01..08.gd`;菜单 `scenes/ui/LevelSelect.tscn`(第一关恒可选)
+- `LevelManagerBase` 管理推进、状态和重置。`next_scene` 为空时，结算后按任意键打开 `scenes/ui/LevelSelect.tscn`。主线由 `tools/build_level_01.gd` 至 `tools/build_level_08.gd` 构建。尾声三关共用 `scripts/level/epilogue_level.gd`，由 `tools/build_epilogue.gd` 构建。`EchoWaitingPad` 管理回声等待，放行板复用 `PressureSwitch`。
 - 文案:`UIText`(`scripts/ui/ui_text.gd` 静态常量,T-01~T-89 与界面文案)
 
 ## 四大工作流
@@ -96,6 +96,7 @@ godot --path EchoesOfYesterday -s tools/smoke_level05.gd     # L5 全流程(even
 godot --path EchoesOfYesterday -s tools/smoke_level06.gd     # L6 全流程(序列/冲刺)+ 推进 L7
 godot --path EchoesOfYesterday -s tools/smoke_level07.gd     # L7 全流程(相位门/悖论/北侧发射)+ 推进 L8
 godot --path EchoesOfYesterday -s tools/smoke_level08.gd     # L8 全流程(断电窗冲刺)+ 章末菜单断言
+godot --path EchoesOfYesterday -s tools/smoke_epilogue.gd    # L9–L11 等待、放行、旧存档解锁和推进
 ```
 
 **发布运行包(v0.5 起走 CI 自动化)** → 更新 `export_presets.cfg` 版本/描述(**project.godot `config/version` 一并同步**)→ 重写 `distribution/操作说明.txt`(受追踪的唯一源;build/ 被忽略,CI 取不到)→ `git tag chapterX-v0.x && git push --tags` → GitHub Actions `release.yml` 自动「导出→启动冒烟→zip→挂 Release」。本地手工导出仍可用:`godot --headless --path . --export-release "Windows Desktop" "../build/EchoesOfYesterday.exe"` → 启动冒烟(`--headless --quit-after 180`)→ zip。注意:exe 未签名,SmartScreen 提示属正常(操作说明已附放行指引)。CI 细节:`.github/workflows/`(ci.yml = 14 套件并行矩阵;release.yml = tag 自动发布;导出输出须绝对路径 + 预先 mkdir,见 devlog 2026-11-11)。
