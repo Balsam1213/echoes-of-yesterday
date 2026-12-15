@@ -35,6 +35,11 @@ const ROOMS := {
 		"releases": [["C", Vector2i(7, 3), 2, "C"], ["Relay", Vector2i(8, 3), 4, "A,B"]],
 		"goals": [Vector2i(4, 2), Vector2i(13, 2), Vector2i(10, 3)],
 		"door": Vector2i(8, 2), "exit": Vector2i(8, 1),
+		# 第三块压力板前方的高墙会在等距投影中重叠。
+		"wall_heights": {
+			Vector2i(10, 4): 4, Vector2i(11, 3): 4, Vector2i(11, 4): 8,
+			Vector2i(12, 4): 8, Vector2i(12, 5): 8,
+		},
 	},
 }
 
@@ -96,7 +101,7 @@ func _build(id: int, plan: Dictionary) -> Error:
 	ysorted.name = "YSorted"
 	ysorted.y_sort_enabled = true
 	level.add_child(ysorted)
-	_add_walls(level, ysorted, floor_layer, walkable)
+	_add_walls(level, ysorted, floor_layer, walkable, plan.get("wall_heights", {}))
 	_add_cables(decals, floor_layer, plan)
 
 	var station_paths: Array[NodePath] = []
@@ -172,7 +177,8 @@ func _near_floor(cell: Vector2i, walkable: Dictionary[Vector2i, bool]) -> bool:
 	return ADJACENT.any(func(offset: Vector2i) -> bool: return walkable.has(cell + offset))
 
 
-func _add_walls(level: Node2D, ysorted: Node2D, floor_layer: TileMapLayer, walkable: Dictionary[Vector2i, bool]) -> void:
+func _add_walls(level: Node2D, ysorted: Node2D, floor_layer: TileMapLayer,
+		walkable: Dictionary[Vector2i, bool], wall_heights: Dictionary) -> void:
 	var body := StaticBody2D.new()
 	body.name = "WallColliders"
 	body.collision_layer = 1
@@ -188,9 +194,14 @@ func _add_walls(level: Node2D, ysorted: Node2D, floor_layer: TileMapLayer, walka
 		collider.shape = footprint
 		body.add_child(collider)
 		var wall := LAB.make_wall(floor_layer, cell, [])
-		if walkable.has(cell + Vector2i.LEFT) or walkable.has(cell + Vector2i.UP):
+		var faces_corridor := walkable.has(cell + Vector2i.LEFT) or walkable.has(cell + Vector2i.UP)
+		var height: int = wall_heights.get(cell, 8 if faces_corridor else 48)
+		if height <= 8:
 			wall.texture = _low_wall_texture
-			wall.offset = Vector2(0, -4)
+			wall.offset = Vector2(0, -height / 2.0)
+			if height < 8:
+				wall.region_enabled = true
+				wall.region_rect = Rect2(0, 0, 64, 32 + height)
 		ysorted.add_child(wall)
 
 

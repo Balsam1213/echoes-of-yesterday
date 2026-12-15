@@ -596,7 +596,9 @@ offset = Vector2(0, -24)
 [node name="@Sprite2D@361" type="Sprite2D" parent="YSorted" unique_id=476851217]
 position = Vector2(224, 240)
 texture = ExtResource("10_wqybj")
-offset = Vector2(0, -4)
+offset = Vector2(0, -2)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 36)
 
 [node name="@Sprite2D@363" type="Sprite2D" parent="YSorted" unique_id=1577307957]
 position = Vector2(32, 336)
@@ -616,12 +618,14 @@ offset = Vector2(0, -24)
 [node name="@Sprite2D@369" type="Sprite2D" parent="YSorted" unique_id=231783485]
 position = Vector2(288, 240)
 texture = ExtResource("10_wqybj")
-offset = Vector2(0, -4)
+offset = Vector2(0, -2)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 36)
 
 [node name="@Sprite2D@371" type="Sprite2D" parent="YSorted" unique_id=636833415]
 position = Vector2(256, 256)
-texture = ExtResource("9_iy848")
-offset = Vector2(0, -24)
+texture = ExtResource("10_wqybj")
+offset = Vector2(0, -4)
 
 [node name="@Sprite2D@373" type="Sprite2D" parent="YSorted" unique_id=1494018004]
 position = Vector2(64, 352)
@@ -650,13 +654,13 @@ offset = Vector2(0, -24)
 
 [node name="@Sprite2D@383" type="Sprite2D" parent="YSorted" unique_id=1891144929]
 position = Vector2(288, 272)
-texture = ExtResource("9_iy848")
-offset = Vector2(0, -24)
+texture = ExtResource("10_wqybj")
+offset = Vector2(0, -4)
 
 [node name="@Sprite2D@385" type="Sprite2D" parent="YSorted" unique_id=895292276]
 position = Vector2(256, 288)
-texture = ExtResource("9_iy848")
-offset = Vector2(0, -24)
+texture = ExtResource("10_wqybj")
+offset = Vector2(0, -4)
 
 [node name="@Sprite2D@387" type="Sprite2D" parent="YSorted" unique_id=1715770527]
 position = Vector2(224, 304)
