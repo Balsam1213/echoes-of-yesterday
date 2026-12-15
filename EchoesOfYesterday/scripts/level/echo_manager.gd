@@ -16,6 +16,7 @@ var _debug_lines: Dictionary = {}  # echo_id -> Line2D(轨迹调试线,世界空
 var _player: PlayerController
 var _spawn_parent: Node2D
 var _tracked_playback: EchoController
+var waiting_pads: Array[EchoWaitingPad] = []
 
 
 func _ready() -> void:
@@ -40,12 +41,15 @@ func clear_all() -> void:
 		echo.playing = false
 		echo.queue_free()
 	_echoes.clear()
+	for pad in waiting_pads:
+		pad.force_reset()
 	_tracked_playback = null
 	for line in _debug_lines.values():
 		line.queue_free()
 	_debug_lines.clear()
 	GameEvents.echo_count_changed.emit(0, max_echoes)
 	GameEvents.echo_playback_progress.emit(0, 0, 0)
+	GameEvents.echo_playback_waiting.emit(false)
 
 
 func _spawn() -> void:
@@ -67,6 +71,7 @@ func _spawn() -> void:
 	echo.global_position = rec.start_position()
 	echo.playback_finished.connect(_on_playback_finished)
 	echo.frame_played.connect(_on_frame_played)
+	echo.waiting_changed.connect(_on_waiting_changed)
 	_echoes.append(echo)
 	if debug_trajectory:
 		_spawn_debug_line(echo, rec)
@@ -81,6 +86,7 @@ func _delete_latest() -> void:
 		return
 	var echo: EchoController = _echoes.pop_back()
 	echo.playing = false
+	_forget_waiting_echo(echo.echo_id)
 	_remove_debug_line(echo.echo_id)
 	GameEvents.echo_deleted.emit(echo.echo_id)
 	GameEvents.echo_count_changed.emit(_echoes.size(), max_echoes)
@@ -96,6 +102,7 @@ func dissolve(echo: Node2D, cause: GameEvents.DissolveCause = GameEvents.Dissolv
 		return  # 非回声 / 已注销(重复信号)幂等返回
 	_echoes.erase(ec)
 	ec.playing = false
+	_forget_waiting_echo(ec.echo_id)
 	ec.set_physics_process(false)
 	ec.remove_from_group("echo_trigger")  # 当帧失去机关触发能力(E-41)
 	_remove_debug_line(ec.echo_id)
@@ -126,15 +133,33 @@ func _publish_playback() -> void:
 		var echo := _echoes[i]
 		if echo.playing:
 			_tracked_playback = echo
-			_on_frame_played(echo)
+			_publish_frame(echo)
+			_on_waiting_changed(echo)
 			return
 	_tracked_playback = null
 	GameEvents.echo_playback_progress.emit(0, 0, 0)
+	GameEvents.echo_playback_waiting.emit(false)
 
 
 func _on_frame_played(echo: EchoController) -> void:
+	for pad in waiting_pads:
+		pad.observe(echo)
+	_publish_frame(echo)
+
+
+func _publish_frame(echo: EchoController) -> void:
 	if echo == _tracked_playback:
 		GameEvents.echo_playback_progress.emit(echo.echo_id, echo.frame_index, echo.recording.frames.size())
+
+
+func _on_waiting_changed(echo: EchoController) -> void:
+	if echo == _tracked_playback:
+		GameEvents.echo_playback_waiting.emit(echo.waiting_since >= 0)
+
+
+func _forget_waiting_echo(id: int) -> void:
+	for pad in waiting_pads:
+		pad.forget_echo(id)
 
 
 ## 轨迹调试线(T3.5):画在房间根(世界空间),与记录轨迹逐点重合;禁止挂到回声下(会随回声漂移)

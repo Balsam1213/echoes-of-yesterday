@@ -7,6 +7,7 @@ extends Control
 
 const SELECT_SCENE := "res://scenes/ui/LevelSelect.tscn"
 const MAX_LEVEL := 8
+const LAST_EPILOGUE_LEVEL := 11
 
 ## 打开菜单前的场景路径(返回用;空 = 回第一关)
 static var previous_scene := ""
@@ -15,18 +16,28 @@ static var previous_scene := ""
 func _ready() -> void:
 	%Title.text = UIText.SELECT_TITLE
 	%Hint.text = UIText.SELECT_HINT
+	%CampaignTitle.text = UIText.SELECT_CAMPAIGN
+	%EpilogueTitle.text = UIText.SELECT_EPILOGUE
+	%EpilogueLocked.text = UIText.SELECT_EPILOGUE_LOCKED
+	%EpilogueLocked.visible = not SaveManager.is_level_unlocked(MAX_LEVEL)
 	_build_buttons()
 
 
 func _build_buttons() -> void:
-	for id in range(1, MAX_LEVEL + 1):
+	for id in range(1, LAST_EPILOGUE_LEVEL + 1):
 		var btn := Button.new()
 		var selectable := SaveManager.is_level_selectable(id)  # 已通关 ∪ 当前进度关(返修 2:回玩低关不丢进度)
 		var completed := SaveManager.is_level_unlocked(id)
-		btn.text = UIText.level_title(id) + ("(未通关)" if not completed else "")
-		btn.disabled = not selectable
+		var epilogue := id > MAX_LEVEL
+		btn.disabled = not selectable or (epilogue and not SaveManager.is_level_unlocked(MAX_LEVEL))
+		btn.text = UIText.level_title(id)
+		if not completed and not btn.disabled:
+			btn.text += UIText.SELECT_PENDING
+		btn.custom_minimum_size.y = 24.0
+		btn.add_theme_font_size_override("font_size", 13)
 		btn.pressed.connect(_on_level_pressed.bind(id))
-		%Buttons.add_child(btn)
+		var section: VBoxContainer = %EpilogueButtons if epilogue else %Buttons
+		section.add_child(btn)
 
 
 func _on_level_pressed(id: int) -> void:

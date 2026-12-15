@@ -5,6 +5,7 @@ extends CharacterBody2D
 
 signal playback_finished(echo: EchoController)
 signal frame_played(echo: EchoController)
+signal waiting_changed(echo: EchoController)
 
 static var _next_id := 1
 
@@ -12,6 +13,7 @@ var echo_id := 0
 var recording: EchoRecording
 var frame_index := 0
 var playing := true
+var waiting_since := -1
 
 ## 调试(T3.5):回放结束打印最大位置误差(轨迹线由 EchoManager 画在世界空间)
 @export var debug_trajectory := false
@@ -20,6 +22,7 @@ var playing := true
 
 var _max_error := 0.0
 var _direction := Vector2.DOWN
+var _resume_frame := 0
 
 
 func setup(rec: EchoRecording) -> void:
@@ -38,7 +41,9 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if recording == null or not playing:
+	if recording == null or not playing or waiting_since >= 0:
+		return
+	if Engine.get_physics_frames() < _resume_frame:
 		return
 	if frame_index >= recording.frames.size():
 		_finish()
@@ -53,6 +58,25 @@ func _physics_process(_delta: float) -> void:
 		_max_error = maxf(_max_error, err)
 	frame_index += 1
 	frame_played.emit(self)
+
+
+func wait_for_release() -> bool:
+	if not playing or waiting_since >= 0 or frame_index >= recording.frames.size():
+		return false
+	waiting_since = Engine.get_physics_frames()
+	_sprite.show_pose("idle", _direction)
+	waiting_changed.emit(self)
+	return true
+
+
+func release_waiting() -> bool:
+	var tick := Engine.get_physics_frames()
+	if not playing or waiting_since < 0 or waiting_since >= tick:
+		return false
+	waiting_since = -1
+	_resume_frame = tick + 1
+	waiting_changed.emit(self)
+	return true
 
 
 ## 交互事件重放(docs/15 §4,E-52):同帧、同目标、同效果——回放一致性核心口径之一。

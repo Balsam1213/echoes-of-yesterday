@@ -9,8 +9,8 @@
 
 ![Engine](https://img.shields.io/badge/engine-Godot%204.7.2-478CBF?logo=godotengine&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)
-![Source version](https://img.shields.io/badge/source-v0.6-2EA043)
-![Content](https://img.shields.io/badge/campaign-3%20chapters%20%2F%208%20levels-8957E5)
+![Source version](https://img.shields.io/badge/source-v0.7-2EA043)
+![Content](https://img.shields.io/badge/campaign-3%20chapters%20and%20epilogue%20%2F%2011%20levels-8957E5)
 ![CI](https://github.com/Balsam1213/echoes-of-yesterday/actions/workflows/ci.yml/badge.svg)
 
 **[⬇ Download the latest build](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest)**
@@ -23,18 +23,18 @@
 
 **Echoes of Yesterday** is a 2.5D isometric pixel-art puzzle game built with Godot 4 and GDScript. You are trapped in an underground research facility where time has started to misbehave. Your only tool is a portable time recorder: **record a stretch of your own movement, and a translucent echo of your past self will replay it exactly** — holding down switches, pressing buttons, opening doors — while you are free to act in the present.
 
-Every puzzle is built from one question: **what were you doing, and when?** Your echo does not think, improvise, or wait for you. It walks the route you walked, at the pace you walked it, forever — so the real puzzle is composing **four timelines at once**: up to three echoes of your past, and the you of right now.
+Every puzzle asks **what did you do, and when?** An echo follows its recorded route. You decide when to launch it and, at a waiting station, when to release it. Up to three echoes can share a room with your present self.
 
-The full campaign covers three chapters and eight levels, from your very first echo to the heart of the core laboratory, where the time anomaly peaks — and where you may discover you have been here before.
+The eight-level campaign takes you from your first echo to the heart of the core laboratory. Clearing level 8 unlocks a three-level epilogue in level select, where your echoes wait at stations until you or another echo releases them.
 
 ![Phase Corridor screenshot](media/phase-corridor.png)
 
-All eight levels share the same industrial lab palette, with continuous walls and metal flooring. Each mechanism has its own silhouette, and recording zones, interference fields, paradox fields, and exits use distinct floor markings. [View all eight levels](media/campaign-gallery.webp)
+The campaign and epilogue share an industrial lab palette, with continuous walls and metal flooring. Each mechanism has its own silhouette, and recording zones, interference fields, paradox fields, and exits use distinct floor markings. [View the eight campaign levels](media/campaign-gallery.webp)
 
 ## The core loop
 
 1. **Observe** the room and its mechanisms.
-2. **Record** (R) a stretch of movement. In levels 4–8, start inside the marked recording zone. Ending a recording returns you to its starting position.
+2. **Record** (R) a stretch of movement. In levels 4–11, start inside the marked recording zone. Ending a recording returns you to its starting position.
 3. **Replay** (Space) — an echo spawns at the recording start and repeats your route frame by frame, then *parks* at its final position, still operating whatever it stands on.
 4. **Cooperate** — a switch held by your echo stays held while you walk through the door it opened.
 5. Only the most recent recording is kept; fire an echo before recording the next route. **X** deletes your newest echo when plans change, **Backspace** resets the whole room.
@@ -78,7 +78,7 @@ Level names: 1 First Echo · 2 Double Action · 3 Different Paths · 4 Time Inte
 
 ## Download & play
 
-1. Download the Windows ZIP from the [latest published release](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest). The v0.6 source update is undergoing playtest and release verification.
+1. Download the Windows ZIP from the [latest published release](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest). The v0.7 source includes the epilogue.
 2. Unzip and run `EchoesOfYesterday.exe` (Windows 10/11 64-bit, nothing to install).
 3. If Windows SmartScreen warns about an unrecognized app: this build is not code-signed — click **More info → Run anyway**. Full details are in `操作说明.txt` inside the zip (Chinese, with per-level hints).
 
@@ -94,6 +94,7 @@ godot --headless --path EchoesOfYesterday --import
 timeout 600 godot --path EchoesOfYesterday -s tools/regression_m7.gd
 timeout 600 godot --path EchoesOfYesterday -s tools/regression_v06.gd
 timeout 600 godot --path EchoesOfYesterday -s tools/smoke_level08.gd
+timeout 600 godot --path EchoesOfYesterday -s tools/smoke_epilogue.gd
 
 # export the Windows build with the Godot export templates installed
 mkdir -p build
@@ -106,7 +107,7 @@ The game is developed AI-pair style against a self-contained documentation syste
 
 ```
 Echoes of Yesterday/
-├── docs/            # 00–19: requirements, tech design, per-level designs, test baseline
+├── docs/            # 00–20: requirements, tech design, per-level designs, test baseline
 ├── logs/            # devlog / changelog / issues (append-only history)
 ├── EchoesOfYesterday/
 │   ├── scenes/      # levels, mechanisms, player, echo, UI
@@ -116,8 +117,8 @@ Echoes of Yesterday/
 └── .agents/skills/echoes-of-yesterday-dev/   # project skill: contracts, isometric rules, hard rules, workflows
 ```
 
-- **docs/00–19** are the single source of truth (requirements → tech design → per-level design → test baseline), with a deviation registry for every decision that broke the original plan.
-- **Every change to core mechanics must pass the automated suites** with coverage for recording and replay, chapter 2 and 3 mechanisms, v0.6 feedback, the level 7 seal audit, and the eight end-to-end level smokes. Logs must stay free of `SCRIPT ERROR`.
+- **docs/00–20** are the single source of truth (requirements → tech design → per-level design → test baseline), with a deviation registry for every decision that broke the original plan.
+- **Every change to core mechanics must pass the automated suites** with coverage for recording and replay, chapter 2 and 3 mechanisms, v0.6 feedback, the level 7 seal audit, and end-to-end tests for all eleven levels. Logs must stay free of `SCRIPT ERROR`.
 - **`.agents/skills/echoes-of-yesterday-dev/`** encodes the project's hard rules (60 Hz determinism, isometric layout law, footprint collisions, mechanism contracts, seal audits) so new work reuses the existing systems instead of reinventing them.
 - Day-to-day workflow lives in `docs/07`; the changelog in `logs/changelog.md` tracks every user-perceivable change.
 
@@ -127,7 +128,7 @@ Echoes of Yesterday/
 - [x] Four-direction character art, sound effects and lab ambience
 - [ ] Gamepad support
 - [ ] Code signing (removes the SmartScreen warning; options under evaluation)
-- [ ] Post-demo chapters / mechanics
+- [x] Three-level epilogue and echo waiting stations
 
 ## License
 

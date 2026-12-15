@@ -9,13 +9,15 @@ const EFFECT_VOICES := 8
 const AUDIO_DIRECTORY := "res://assets/audio/"
 const EFFECTS := [
 	&"record_start", &"record_stop", &"echo_spawn", &"echo_dissolve", &"switch_on",
-	&"door_open", &"core_on", &"core_off", &"time_lock_tick",
+	&"door_open", &"core_on", &"core_off", &"time_lock_tick", &"echo_wait", &"echo_release",
 ]
 const MECHANISM_SOUNDS := {
 	GameEvents.MechanismCue.SWITCH_ON: &"switch_on",
 	GameEvents.MechanismCue.DOOR_OPEN: &"door_open",
 	GameEvents.MechanismCue.CORE_ON: &"core_on",
 	GameEvents.MechanismCue.CORE_OFF: &"core_off",
+	GameEvents.MechanismCue.ECHO_WAIT: &"echo_wait",
+	GameEvents.MechanismCue.ECHO_RELEASE: &"echo_release",
 }
 
 var effects_volume := EFFECTS_DEFAULT

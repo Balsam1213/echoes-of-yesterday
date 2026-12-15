@@ -10,6 +10,7 @@ var _recording := false
 var _recording_ready := false
 var _playback_total := 0
 var _played_frames := 0
+var _playback_waiting := false
 var _hint_timer := 0.0
 var _complete := false
 var _complete_ready_at := 0
@@ -38,6 +39,7 @@ func _ready() -> void:
 	GameEvents.echo_count_changed.connect(_on_echo_count_changed)
 	GameEvents.notify_requested.connect(show_hint)
 	GameEvents.echo_playback_progress.connect(_on_playback_progress)
+	GameEvents.echo_playback_waiting.connect(_on_playback_waiting)
 	GameEvents.time_lock_countdown.connect(_on_time_lock_countdown)
 	GameEvents.power_countdown.connect(_on_power_countdown)
 	GameEvents.room_resetting.connect(_on_room_resetting)
@@ -112,11 +114,18 @@ func _on_playback_progress(_id: int, played_frames: int, total_frames: int) -> v
 		_show_recording_or_playback()
 
 
+func _on_playback_waiting(waiting: bool) -> void:
+	_playback_waiting = waiting
+	if not _recording:
+		_show_recording_or_playback()
+
+
 func _show_recording_or_playback() -> void:
 	if _playback_total > 0:
 		var remaining_frames := _playback_total - _played_frames
 		var seconds := ceili(remaining_frames / EchoRecording.SAMPLE_RATE)
-		_show_timeline(UIText.TIMELINE_PLAYBACK % seconds, REPLAY_COLOR, remaining_frames, _playback_total)
+		var caption := UIText.TIMELINE_WAITING if _playback_waiting else UIText.TIMELINE_PLAYBACK
+		_show_timeline(caption % seconds, REPLAY_COLOR, remaining_frames, _playback_total)
 	elif _recording_ready:
 		_timeline.hide()
 		_timeline_caption.text = UIText.TIMELINE_READY
@@ -148,6 +157,7 @@ func _clear_feedback() -> void:
 	_recording_ready = false
 	_playback_total = 0
 	_played_frames = 0
+	_playback_waiting = false
 	_hint_timer = 0.0
 	_hint_label.hide()
 	_show_recording_or_playback()

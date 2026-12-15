@@ -12,7 +12,7 @@ description: >
 # 《昨日回声》开发规范(echoes-of-yesterday-dev)
 
 Godot 4.x 等距像素解谜游戏,核心机制:**时间记录(R)→ 回声回放(空格)→ 自我协作**。
-当前进度为三章八关。Windows v0.5（`chapter3-v0.2`）包含全关卡美术更新。v0.6 源码加入四向角色动画、游戏音频与实时 HUD 反馈。
+当前进度为三章八关。Windows v0.5（`chapter3-v0.2`）包含全关卡美术更新。v0.6 源码加入四向角色动画、游戏音频与实时 HUD 反馈。v0.7 加入选关解锁的尾声第 9—11 关，等待台和放行关系见 docs/20。
 源码中的八关共用实验室环境贴图。使用 `tools/lab_visuals.gd` 接入墙面、地板、记录区和通用机关贴图。机关与危险区的视觉规则见 docs/04。
 第一章(第 1—3 关):回声上限 1/2/3、压力开关/安全门/时间锁;第二章(第 4—6 关):干扰场/脉冲板/能量核心/联动桥/序列门 + 初始记录区 + 关卡选择菜单;第三章(第 7—8 关,docs/17—19):悖论区/相位门 + 时空在场调度(全游戏 8 关收官)。
 仓库布局:`docs/`(上位文档 00—19)、`logs/`(devlog/changelog/issues)、`EchoesOfYesterday/`(Godot 工程)、`tools/`(构建与测试脚本)。
@@ -98,7 +98,7 @@ godot --path EchoesOfYesterday -s tools/smoke_level07.gd     # L7 全流程(相�
 godot --path EchoesOfYesterday -s tools/smoke_level08.gd     # L8 全流程(断电窗冲刺)+ 章末菜单断言
 ```
 
-**发布运行包(v0.5 起走 CI 自动化)** → 更新 `export_presets.cfg` 版本/描述(**project.godot `config/version` 一并同步**)→ 重写 `distribution/操作说明.txt`(受追踪的唯一源;build/ 被忽略,CI 取不到)→ `git tag chapterX-v0.x && git push --tags` → GitHub Actions `release.yml` 自动「导出→启动冒烟→zip→挂 Release」。本地手工导出仍可用:`godot --headless --path . --export-release "Windows Desktop" "../build/EchoesOfYesterday.exe"` → 启动冒烟(`--headless --quit-after 180`)→ zip。注意:exe 未签名,SmartScreen 提示属正常(操作说明已附放行指引)。CI 细节:`.github/workflows/`(ci.yml = 13 套件并行矩阵;release.yml = tag 自动发布;导出输出须绝对路径 + 预先 mkdir,见 devlog 2026-11-11)。
+**发布运行包(v0.5 起走 CI 自动化)** → 更新 `export_presets.cfg` 版本/描述(**project.godot `config/version` 一并同步**)→ 重写 `distribution/操作说明.txt`(受追踪的唯一源;build/ 被忽略,CI 取不到)→ `git tag chapterX-v0.x && git push --tags` → GitHub Actions `release.yml` 自动「导出→启动冒烟→zip→挂 Release」。本地手工导出仍可用:`godot --headless --path . --export-release "Windows Desktop" "../build/EchoesOfYesterday.exe"` → 启动冒烟(`--headless --quit-after 180`)→ zip。注意:exe 未签名,SmartScreen 提示属正常(操作说明已附放行指引)。CI 细节:`.github/workflows/`(ci.yml = 14 套件并行矩阵;release.yml = tag 自动发布;导出输出须绝对路径 + 预先 mkdir,见 devlog 2026-11-11)。
 
 ## 工具链注意
 

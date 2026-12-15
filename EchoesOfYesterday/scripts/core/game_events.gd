@@ -3,7 +3,7 @@ extends Node
 ## 信号参数与语义如有变更,须同步 docs/02 与订阅方。
 
 enum DissolveCause { INTERFERENCE, PARADOX }
-enum MechanismCue { SWITCH_ON, DOOR_OPEN, CORE_ON, CORE_OFF }
+enum MechanismCue { SWITCH_ON, DOOR_OPEN, CORE_ON, CORE_OFF, ECHO_WAIT, ECHO_RELEASE }
 
 signal recording_started
 signal recording_stopped(duration: float)
@@ -15,6 +15,7 @@ signal echo_count_changed(count: int, cap: int)
 signal echo_playback_started(duration: float)
 signal echo_playback_stopped
 signal echo_playback_progress(echo_id: int, played_frames: int, total_frames: int)  # id 0 表示无正在回放的回声
+signal echo_playback_waiting(waiting: bool)  # HUD 当前跟踪的回声是否在等待台停靠
 signal time_lock_countdown(seconds: int)  # 0 表示倒计时结束
 signal power_countdown(seconds: int)
 signal mechanism_cue(cue: MechanismCue)
