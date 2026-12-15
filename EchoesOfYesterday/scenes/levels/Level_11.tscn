@@ -280,21 +280,6 @@ default_color = Color(0.48, 0.77, 0.8, 0.7)
 position = Vector2(-64, 320)
 texture = ExtResource("7_81cwc")
 
-[node name="@Line2D@426" type="Line2D" parent="Decals" unique_id=1585089621]
-points = PackedVector2Array(160, 176, 160, 288, 0, 288)
-width = 2.0
-default_color = Color(0.44, 0.64, 0.74, 0.42)
-
-[node name="@Line2D@427" type="Line2D" parent="Decals" unique_id=1676473526]
-points = PackedVector2Array(192, 192, 192, 224, -128, 224)
-width = 2.0
-default_color = Color(0.44, 0.64, 0.74, 0.42)
-
-[node name="@Line2D@428" type="Line2D" parent="Decals" unique_id=121109421]
-points = PackedVector2Array(192, 192, 192, 368, 160, 368)
-width = 2.0
-default_color = Color(0.44, 0.64, 0.74, 0.42)
-
 [node name="RecordingZone" type="Area2D" parent="." unique_id=169646469]
 unique_name_in_owner = true
 position = Vector2(-64, 320)

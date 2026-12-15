@@ -90,11 +90,6 @@ default_color = Color(0.48, 0.77, 0.8, 0.7)
 position = Vector2(-96, 144)
 texture = ExtResource("4_8pkix")
 
-[node name="@Line2D@83" type="Line2D" parent="Decals" unique_id=2067614688]
-points = PackedVector2Array(128, 192, 128, 112, -32, 112)
-width = 2.0
-default_color = Color(0.44, 0.64, 0.74, 0.42)
-
 [node name="RecordingZone" type="Area2D" parent="." unique_id=1096208831]
 unique_name_in_owner = true
 position = Vector2(-96, 144)

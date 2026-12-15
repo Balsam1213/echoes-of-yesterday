@@ -102,7 +102,6 @@ func _build(id: int, plan: Dictionary) -> Error:
 	ysorted.y_sort_enabled = true
 	level.add_child(ysorted)
 	_add_walls(level, ysorted, floor_layer, walkable, plan.get("wall_heights", {}))
-	_add_cables(decals, floor_layer, plan)
 
 	var station_paths: Array[NodePath] = []
 	for station_id: String in plan.stations:
@@ -221,18 +220,6 @@ func _add_paradox(level: Node2D, floor_layer: TileMapLayer) -> void:
 		marker.position += floor_layer.map_to_local(Vector2i(x, 7))
 		marker.modulate = Color("#d4bdf1")
 		field.add_child(marker)
-
-
-func _add_cables(decals: Node2D, floor_layer: TileMapLayer, plan: Dictionary) -> void:
-	for release: Array in plan.releases:
-		for station_id: String in release[3].split(","):
-			var cable := Line2D.new()
-			var from := floor_layer.map_to_local(release[1])
-			var to := floor_layer.map_to_local(plan.stations[station_id])
-			cable.points = PackedVector2Array([from, Vector2(from.x, to.y), to])
-			cable.width = 2.0
-			cable.default_color = Color(0.44, 0.64, 0.74, 0.42)
-			decals.add_child(cable)
 
 
 func _add_station(parent: Node2D, pos: Vector2, id: String) -> Node2D:
