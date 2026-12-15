@@ -41,21 +41,27 @@ jobs:
           ./dist/EchoesOfYesterday.exe --headless --quit-after 180
 
       - name: 🗜 Assemble zip (exe + 操作说明)
+        id: package
         shell: pwsh
         run: |
+          $safeRef = $env:GITHUB_REF_NAME -replace '[^A-Za-z0-9._-]', '-'
+          $archiveName = "EchoesOfYesterday_$safeRef"
+          $zip = "dist/$archiveName.zip"
           Copy-Item 'distribution/操作说明.txt' 'dist/操作说明.txt'
           Compress-Archive -Path 'dist/EchoesOfYesterday.exe','dist/操作说明.txt' `
-            -DestinationPath "dist/EchoesOfYesterday_${{ github.ref_name }}.zip" -CompressionLevel Optimal
+            -DestinationPath $zip -CompressionLevel Optimal
+          "name=$archiveName" >> $env:GITHUB_OUTPUT
+          "zip=$zip" >> $env:GITHUB_OUTPUT
 
       - name: ⬆ Upload workflow artifact (dispatch 预演用;tag 触发时同样保留备份)
         uses: actions/upload-artifact@v4
         with:
-          name: EchoesOfYesterday_${{ github.ref_name }}
-          path: dist/EchoesOfYesterday_${{ github.ref_name }}.zip
+          name: ${{ steps.package.outputs.name }}
+          path: ${{ steps.package.outputs.zip }}
 
       - name: 🚀 Attach to GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/EchoesOfYesterday_${{ github.ref_name }}.zip
+          files: ${{ steps.package.outputs.zip }}
           generate_release_notes: true
