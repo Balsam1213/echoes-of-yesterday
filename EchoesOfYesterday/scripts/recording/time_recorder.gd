@@ -55,6 +55,7 @@ func _start() -> void:
 	is_recording = true
 	_pending_events = []
 	GameEvents.recording_started.emit()
+	GameEvents.recording_progress.emit(0, EchoRecording.MAX_FRAMES)
 
 
 func _stop() -> void:
@@ -89,3 +90,4 @@ func _sample() -> void:
 		"events": _pending_events,
 	})
 	_pending_events = []
+	GameEvents.recording_progress.emit(_buffer.frames.size(), EchoRecording.MAX_FRAMES)

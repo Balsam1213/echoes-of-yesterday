@@ -13,6 +13,7 @@ const LIGHT_ON := Color(0.957, 0.827, 0.369, 1.0)
 const LIGHT_OFF := Color(0.35, 0.38, 0.42, 1.0)
 
 var _power_left := 0.0  # >0 = 断电窗口计时中(E-82)
+var _power_display_seconds := 0
 var _t81_shown := false
 var _t82_shown := false
 
@@ -54,11 +55,21 @@ func _physics_process(delta: float) -> void:
 		_power_left -= delta
 		if _power_left <= 0.0:
 			_core.set_on(true)  # 断电窗到期自动复电(E-82)→ core_toggled 驱动 G1 复封
+		else:
+			_publish_power_countdown()
 
 
 func _on_core_toggled(on: bool) -> void:
 	_gate.set_phased(on)
 	_power_left = 0.0 if on else POWER_WINDOW  # 断电窗起(E-82);复电/计时期再拨取消计时
+	_publish_power_countdown()
+
+
+func _publish_power_countdown() -> void:
+	var seconds := maxi(1, ceili(_power_left - 0.00001)) if _power_left > 0.0 else 0
+	if seconds != _power_display_seconds:
+		_power_display_seconds = seconds
+		GameEvents.power_countdown.emit(seconds)
 
 
 func _update_door() -> void:
@@ -72,7 +83,7 @@ func _update_door() -> void:
 
 
 func _on_paradox(echo: Node2D) -> void:
-	_echo_mgr.dissolve(echo)
+	_echo_mgr.dissolve(echo, GameEvents.DissolveCause.PARADOX)
 	_update_door()  # 消散可致 S1/S2 缺员退行(E-85)
 
 

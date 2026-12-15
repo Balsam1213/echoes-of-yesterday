@@ -9,7 +9,7 @@
 
 ![Engine](https://img.shields.io/badge/engine-Godot%204.7.2-478CBF?logo=godotengine&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.5-2EA043)
+![Source version](https://img.shields.io/badge/source-v0.6-2EA043)
 ![Content](https://img.shields.io/badge/campaign-3%20chapters%20%2F%208%20levels-8957E5)
 ![CI](https://github.com/Balsam1213/echoes-of-yesterday/actions/workflows/ci.yml/badge.svg)
 
@@ -49,6 +49,8 @@ Replays are driven by a fixed 60 Hz physics tick, so they are deterministic rega
 - **Escalating puzzle grammar**: route planning → launch timing → multi-echo scheduling → and finally *presence scheduling*: in a paradox field, you and your past cannot share the same space — someone has to wait.
 - **Visible, teachable failure**: echoes shatter in interference fields, dissolve in paradox fields, and get rejected by sequence gates — every rule is taught by letting you safely break it. No hidden passwords, no pixel hunts.
 - **Trajectory afterglow** — every replay leaves a faint trace you can measure against.
+- **Recording and replay feedback** — four-direction character animation, distinct cues for important actions, and on-screen countdowns for the time lock and the finale's blackout window.
+- **Lab audio** — a quiet ambience loop across the campaign, with independent sound-effect and ambience volume controls in the pause menu.
 - **Progress-friendly level select** — replay anything you have completed, or jump straight back to your furthest reached level; progress is autosaved.
 - **Hand-authored isometric rooms** (diamond-down 64×32 grid) with Y-sorted cubes, camera limits, and a 640×360 pixel-art presentation.
 
@@ -72,11 +74,11 @@ Level names: 1 First Echo · 2 Double Action · 3 Different Paths · 4 Time Inte
 | `X` | Delete the newest echo |
 | `E` | Interact (energy cores and similar) |
 | `Backspace` | Reset the level (echoes, mechanisms, position) |
-| `Esc` | Pause menu (resume / restart / level select / quit) |
+| `Esc` | Pause menu (resume / restart / level select / quit / audio volume) |
 
 ## Download & play
 
-1. Download `EchoesOfYesterday_chapter3-v0.2.zip` from the [**v0.5 release**](https://github.com/Balsam1213/echoes-of-yesterday/releases/tag/chapter3-v0.2) to play all eight levels with the updated artwork.
+1. Download the Windows ZIP from the [latest published release](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest). The v0.6 source update is undergoing playtest and release verification.
 2. Unzip and run `EchoesOfYesterday.exe` (Windows 10/11 64-bit, nothing to install).
 3. If Windows SmartScreen warns about an unrecognized app: this build is not code-signed — click **More info → Run anyway**. Full details are in `操作说明.txt` inside the zip (Chinese, with per-level hints).
 
@@ -90,10 +92,12 @@ Level names: 1 First Echo · 2 Double Action · 3 Different Paths · 4 Time Inte
 # import assets, then run windowed regression and smoke tests
 godot --headless --path EchoesOfYesterday --import
 timeout 600 godot --path EchoesOfYesterday -s tools/regression_m7.gd
+timeout 600 godot --path EchoesOfYesterday -s tools/regression_v06.gd
 timeout 600 godot --path EchoesOfYesterday -s tools/smoke_level08.gd
 
-# export the Windows build
-godot --headless --path EchoesOfYesterday --export-release "Windows Desktop" "../build/EchoesOfYesterday.exe"
+# export the Windows build with the Godot export templates installed
+mkdir -p build
+godot --headless --path EchoesOfYesterday --export-release "Windows Desktop" "$(pwd)/build/EchoesOfYesterday.exe"
 ```
 
 ## Development
@@ -113,14 +117,14 @@ Echoes of Yesterday/
 ```
 
 - **docs/00–19** are the single source of truth (requirements → tech design → per-level design → test baseline), with a deviation registry for every decision that broke the original plan.
-- **Every change to core mechanics must pass the automated suites**: three regression packs (record/replay invariants; chapter-2 mechanisms; chapter-3 mechanisms incl. seal audit) plus per-level smoke tests that play each level end-to-end and assert level-to-level advancement. Logs must stay free of `SCRIPT ERROR`.
+- **Every change to core mechanics must pass the automated suites** with coverage for recording and replay, chapter 2 and 3 mechanisms, v0.6 feedback, the level 7 seal audit, and the eight end-to-end level smokes. Logs must stay free of `SCRIPT ERROR`.
 - **`.agents/skills/echoes-of-yesterday-dev/`** encodes the project's hard rules (60 Hz determinism, isometric layout law, footprint collisions, mechanism contracts, seal audits) so new work reuses the existing systems instead of reinventing them.
 - Day-to-day workflow lives in `docs/07`; the changelog in `logs/changelog.md` tracks every user-perceivable change.
 
 ## Roadmap
 
 - [x] Shared lab art and visual identities for mechanisms across all eight levels
-- [ ] Character and audio polish
+- [x] Four-direction character art, sound effects and lab ambience
 - [ ] Gamepad support
 - [ ] Code signing (removes the SmartScreen warning; options under evaluation)
 - [ ] Post-demo chapters / mechanics

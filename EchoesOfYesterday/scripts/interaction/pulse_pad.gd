@@ -29,6 +29,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if _pulse_left <= 0.0:
 		_pulse_left = PULSE_SECONDS
 		_apply_visual(true)
+		GameEvents.mechanism_cue.emit(GameEvents.MechanismCue.SWITCH_ON)
 		switch_activated.emit()
 	# 激活期内重复进入不刷新窗口(E-46)
 

@@ -15,6 +15,7 @@ var _echoes: Array[EchoController] = []
 var _debug_lines: Dictionary = {}  # echo_id -> Line2D(轨迹调试线,世界空间)
 var _player: PlayerController
 var _spawn_parent: Node2D
+var _tracked_playback: EchoController
 
 
 func _ready() -> void:
@@ -36,12 +37,15 @@ func echo_count() -> int:
 func clear_all() -> void:
 	## 重置房间时清空全部回声与调试线(docs/02 §8.2 第 1 步)
 	for echo in _echoes:
+		echo.playing = false
 		echo.queue_free()
 	_echoes.clear()
+	_tracked_playback = null
 	for line in _debug_lines.values():
 		line.queue_free()
 	_debug_lines.clear()
 	GameEvents.echo_count_changed.emit(0, max_echoes)
+	GameEvents.echo_playback_progress.emit(0, 0, 0)
 
 
 func _spawn() -> void:
@@ -62,27 +66,31 @@ func _spawn() -> void:
 	_spawn_parent.add_child(echo)
 	echo.global_position = rec.start_position()
 	echo.playback_finished.connect(_on_playback_finished)
+	echo.frame_played.connect(_on_frame_played)
 	_echoes.append(echo)
 	if debug_trajectory:
 		_spawn_debug_line(echo, rec)
 	GameEvents.echo_spawned.emit(echo.echo_id)
 	GameEvents.echo_count_changed.emit(_echoes.size(), max_echoes)
 	GameEvents.echo_playback_started.emit(rec.duration())
+	_publish_playback()
 
 
 func _delete_latest() -> void:
 	if _echoes.is_empty():
 		return
 	var echo: EchoController = _echoes.pop_back()
+	echo.playing = false
 	_remove_debug_line(echo.echo_id)
 	GameEvents.echo_deleted.emit(echo.echo_id)
 	GameEvents.echo_count_changed.emit(_echoes.size(), max_echoes)
+	_publish_playback()
 	echo.queue_free()
 
 
 ## 干扰场消散(L4,docs/14 E-42):与 X 删除同路径的正式注销——计数、信号、残影同步。
 ## 回声当帧停止回放与触发(E-41),本体做 0.3s 碎裂渐隐后释放。
-func dissolve(echo: Node2D) -> void:
+func dissolve(echo: Node2D, cause: GameEvents.DissolveCause = GameEvents.DissolveCause.INTERFERENCE) -> void:
 	var ec := echo as EchoController
 	if ec == null or not _echoes.has(ec):
 		return  # 非回声 / 已注销(重复信号)幂等返回
@@ -92,7 +100,11 @@ func dissolve(echo: Node2D) -> void:
 	ec.remove_from_group("echo_trigger")  # 当帧失去机关触发能力(E-41)
 	_remove_debug_line(ec.echo_id)
 	GameEvents.echo_deleted.emit(ec.echo_id)
+	GameEvents.echo_dissolved.emit(ec.echo_id, cause)
+	var hint := UIText.T72_PARADOX if cause == GameEvents.DissolveCause.PARADOX else UIText.T42_DISSOLVED
+	GameEvents.notify_requested.emit(hint)
 	GameEvents.echo_count_changed.emit(_echoes.size(), max_echoes)
+	_publish_playback()
 	var tween := ec.create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(ec, "modulate:a", 0.0, 0.3)
@@ -106,6 +118,23 @@ func _on_playback_finished(echo: EchoController) -> void:
 	if _debug_lines.has(echo.echo_id):
 		(_debug_lines[echo.echo_id] as Line2D).modulate.a = 0.25
 	GameEvents.echo_playback_stopped.emit()
+	_publish_playback()
+
+
+func _publish_playback() -> void:
+	for i in range(_echoes.size() - 1, -1, -1):
+		var echo := _echoes[i]
+		if echo.playing:
+			_tracked_playback = echo
+			_on_frame_played(echo)
+			return
+	_tracked_playback = null
+	GameEvents.echo_playback_progress.emit(0, 0, 0)
+
+
+func _on_frame_played(echo: EchoController) -> void:
+	if echo == _tracked_playback:
+		GameEvents.echo_playback_progress.emit(echo.echo_id, echo.frame_index, echo.recording.frames.size())
 
 
 ## 轨迹调试线(T3.5):画在房间根(世界空间),与记录轨迹逐点重合;禁止挂到回声下(会随回声漂移)

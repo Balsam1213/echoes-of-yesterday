@@ -9,6 +9,12 @@ func _ready() -> void:
 	%BtnRestart.text = UIText.BTN_RESTART
 	%BtnSelect.text = UIText.BTN_SELECT
 	%BtnQuit.text = UIText.BTN_QUIT
+	%EffectsLabel.text = UIText.VOLUME_EFFECTS
+	%AmbienceLabel.text = UIText.VOLUME_AMBIENCE
+	%EffectsVolume.set_value_no_signal(AudioManager.effects_volume)
+	%AmbienceVolume.set_value_no_signal(AudioManager.ambience_volume)
+	%EffectsVolume.value_changed.connect(AudioManager.set_effects_volume)
+	%AmbienceVolume.value_changed.connect(AudioManager.set_ambience_volume)
 	%BtnContinue.pressed.connect(_toggle)
 	%BtnRestart.pressed.connect(_on_restart)
 	%BtnSelect.pressed.connect(_on_select)
@@ -25,6 +31,8 @@ func _toggle() -> void:
 	var tree := get_tree()
 	tree.paused = not tree.paused
 	visible = tree.paused
+	if visible:
+		%BtnContinue.grab_focus()
 
 
 func _on_restart() -> void:

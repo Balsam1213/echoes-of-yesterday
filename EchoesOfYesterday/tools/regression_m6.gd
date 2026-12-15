@@ -107,6 +107,9 @@ func _test_dissolve() -> void:
 	var scene := await _load("res://scenes/levels/Level_04.tscn")
 	var player: Node2D = scene.get_node("YSorted/Player")
 	var mgr: Node = scene.get_node("EchoManager")
+	var hints: Array[String] = []
+	var collect := func(message: String) -> void: hints.append(message)
+	root.get_node("GameEvents").notify_requested.connect(collect)
 	await _tap("record_toggle")
 	await _cell_walk(player, Vector2i(2, 10), Vector2i(10, 10))
 	await _cell_walk(player, Vector2i(10, 10), Vector2i(10, 5))
@@ -114,6 +117,8 @@ func _test_dissolve() -> void:
 	await _tap("play_echo")
 	await _frames(300)
 	_check("TC-49", mgr.echo_count() == 0, "echo dissolved in field, count=%d" % mgr.echo_count())
+	_check("TC-49 feedback", hints.any(func(message: String) -> bool: return message.begins_with("回声在干扰场中碎裂")))
+	root.get_node("GameEvents").notify_requested.disconnect(collect)
 	scene.queue_free()
 	await _frames(2)
 

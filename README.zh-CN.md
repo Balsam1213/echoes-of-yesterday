@@ -9,7 +9,7 @@
 
 ![Engine](https://img.shields.io/badge/engine-Godot%204.7.2-478CBF?logo=godotengine&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.5-2EA043)
+![源码版本](https://img.shields.io/badge/源码-v0.6-2EA043)
 ![Content](https://img.shields.io/badge/内容-三章%20%2F%208%20关-8957E5)
 ![CI](https://github.com/Balsam1213/echoes-of-yesterday/actions/workflows/ci.yml/badge.svg)
 
@@ -49,6 +49,8 @@
 - **谜题语法逐章升级**:路线规划 → 发射时机 → 多回声调度 → 最终的**在场调度**:在悖论区里,你与你的过去不能同场——总得有人等一等;
 - **可见的、可教学的失败**:回声在干扰场里碎裂、在悖论区里消散、在序列门前被拒——每条规则都通过"让你安全地搞砸一次"来教会。没有隐藏密码,没有像素级寻物;
 - **轨迹残影**:每次回放留下淡色轨迹,可据此测量回声的到达时刻;
+- **录制和回放反馈**：角色和回声使用四向动画。底部显示录制与回放进度，时间锁和第 8 关断电窗口各有独立倒计时。
+- **实验室音频**：关键操作和机关有独立音效，八关共用一条环境声。暂停菜单可分别调整音效和环境音量。
 - **不丢进度的关卡选择**:已通关关卡与你玩到的最新一关都可随时进入;进度自动存档;
 - **手工搭建的等距房间**(菱形下落 64×32 网格)、Y-sort 立方体、相机卷动、640×360 像素风呈现。
 
@@ -72,11 +74,11 @@
 | `X` | 删除最新的回声 |
 | `E` | 交互(能量核心等) |
 | `Backspace` | 重置本关(回声、机关、位置) |
-| `Esc` | 暂停菜单(继续 / 重开本关 / 关卡选择 / 退出) |
+| `Esc` | 暂停菜单（继续 / 重开本关 / 关卡选择 / 退出 / 调整音量） |
 
 ## 下载与运行
 
-1. 从 [**v0.5 Release**](https://github.com/Balsam1213/echoes-of-yesterday/releases/tag/chapter3-v0.2) 下载 `EchoesOfYesterday_chapter3-v0.2.zip`，即可游玩带新美术的完整八关。
+1. 从[最新已发布版本](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest)下载 Windows ZIP。v0.6 源码进入试玩和发布验收阶段。
 2. 解压后双击 `EchoesOfYesterday.exe`(Windows 10/11 64 位,无需安装)。
 3. 若 Windows SmartScreen 提示"无法识别的应用":本构建未购买代码签名证书——点击**更多信息 → 仍要运行**。zip 内附完整 `操作说明.txt`(含轻度剧透的分关提示)。
 
@@ -90,10 +92,12 @@
 # 先导入资源，再以窗口模式运行回归和冒烟
 godot --headless --path EchoesOfYesterday --import
 timeout 600 godot --path EchoesOfYesterday -s tools/regression_m7.gd
+timeout 600 godot --path EchoesOfYesterday -s tools/regression_v06.gd
 timeout 600 godot --path EchoesOfYesterday -s tools/smoke_level08.gd
 
-# 导出 Windows 构建包
-godot --headless --path EchoesOfYesterday --export-release "Windows Desktop" "../build/EchoesOfYesterday.exe"
+# 安装 Godot 导出模板后，导出 Windows 构建包
+mkdir -p build
+godot --headless --path EchoesOfYesterday --export-release "Windows Desktop" "$(pwd)/build/EchoesOfYesterday.exe"
 ```
 
 ## 开发
@@ -113,14 +117,14 @@ Echoes of Yesterday/
 ```
 
 - **docs/00–19 是唯一有效需求依据**(需求 → 技术方案 → 逐关设计 → 测试基线),偏离原方案的重大决策全部登记于偏离登记表;
-- **核心机制的任何改动必须通过自动化套件**:三个回归包(记录/回放不变量;第二章机关;第三章机关含密封审计)+ 逐关冒烟(完整通关并断言关卡推进);日志必须保持无 `SCRIPT ERROR`;
+- **核心机制改动须通过自动化套件**，覆盖记录与回放、第二和第三章机关、v0.6 表现反馈、第七关密封和八关完整推进。日志必须保持无 `SCRIPT ERROR`。
 - **`.agents/skills/echoes-of-yesterday-dev/`** 固化了项目硬规则(60Hz 确定性、等距法则、脚印碰撞、机关契约、密封审计),让新工作复用既有系统而非重造轮子;
 - 日常工作流见 `docs/07`;用户可感知的变化记录于 `logs/changelog.md`。
 
 ## 路线图
 
 - [x] 八关统一实验室美术与机关视觉区分
-- [ ] 角色美术与音频细化
+- [x] 四向角色美术、关键音效与实验室环境声
 - [ ] 手柄支持
 - [ ] 代码签名(消除 SmartScreen 提示;方案评估中)
 - [ ] Demo 之后的章节与机关

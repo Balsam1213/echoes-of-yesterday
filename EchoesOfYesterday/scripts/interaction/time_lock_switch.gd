@@ -16,7 +16,7 @@ var _armed := false
 var _counting := false
 var _remaining := 0.0
 var _expired_occupied := false  # 到期时仍有人踩住:阻断 arm() 立即重启,直到离开(E-32)
-var _t17_sent := false
+var _display_seconds := 0
 var _t15_sent := false
 var _hint31_shown := false
 
@@ -73,20 +73,21 @@ func force_reset() -> void:
 	_counting = false
 	_remaining = 0.0
 	_expired_occupied = false
-	_t17_sent = false
 	_t15_sent = false
 	_hint31_shown = false
 	_apply_visual(false)
+	_publish_countdown()
 
 
 func _try_start() -> void:
 	if _armed and not _counting and not _expired_occupied and not _bodies_inside.is_empty():
 		_counting = true
 		_remaining = hold_seconds
-		_t17_sent = false
 		_apply_visual(true)
+		GameEvents.mechanism_cue.emit(GameEvents.MechanismCue.SWITCH_ON)
 		switch_activated.emit()  # 窗口状态变化通知关卡层(门聚合依赖)
 		GameEvents.notify_requested.emit(UIText.T16_LOCK % int(ceil(hold_seconds)))
+		_publish_countdown()
 
 
 func _expire() -> void:
@@ -97,16 +98,23 @@ func _expire() -> void:
 	if not _t15_sent:
 		_t15_sent = true
 	GameEvents.notify_requested.emit(UIText.T15_EXPIRED)
+	_publish_countdown()
 
 
 func _physics_process(delta: float) -> void:
 	if not _counting:
 		return
 	_remaining -= delta
-	if _remaining <= BLINK_FROM:
+	if _remaining <= BLINK_FROM and pad_sprite != null:
 		pad_sprite.modulate = COLOR_ON if fmod(_remaining, 0.5) < 0.25 else COLOR_OFF
-		if not _t17_sent:
-			_t17_sent = true
-			GameEvents.notify_requested.emit(UIText.T17_COUNTDOWN)
 	if _remaining <= 0.0:
 		_expire()
+	else:
+		_publish_countdown()
+
+
+func _publish_countdown() -> void:
+	var seconds := maxi(1, ceili(_remaining - 0.00001)) if _counting else 0
+	if seconds != _display_seconds:
+		_display_seconds = seconds
+		GameEvents.time_lock_countdown.emit(seconds)

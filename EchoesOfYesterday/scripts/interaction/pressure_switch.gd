@@ -38,6 +38,7 @@ func _on_body_entered(body: Node2D) -> void:
 	_bodies_inside.append(body)
 	if _bodies_inside.size() == 1:
 		_apply_visual(true)
+		GameEvents.mechanism_cue.emit(GameEvents.MechanismCue.SWITCH_ON)
 		switch_activated.emit()
 
 

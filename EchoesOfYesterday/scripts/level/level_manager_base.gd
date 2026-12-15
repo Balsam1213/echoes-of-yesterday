@@ -32,6 +32,10 @@ func _physics_process(_delta: float) -> void:
 		reset_room()
 
 
+func _exit_tree() -> void:
+	GameEvents.level_left.emit()
+
+
 ## 子类覆盖:关卡编号(存档与完成文案选择)
 func _level_id() -> int:
 	return 0
@@ -49,11 +53,13 @@ func _on_reset_extra() -> void:
 
 ## Backspace 全量复位(docs/02 §8.2 四步;顺序勿变)
 func reset_room() -> void:
+	GameEvents.room_resetting.emit(true)
 	_echo_mgr.clear_all()
 	_player.recorder.clear_all()
 	_on_reset_extra()
 	_player.reset_to(_spawn_position)
 	_state = State.PLAY
+	GameEvents.room_resetting.emit(false)
 
 
 func _on_exit_entered() -> void:

@@ -75,6 +75,7 @@ func _apply(open: bool) -> void:
 	_panel.modulate.a = 0.85 if open else 1.0
 	_light.modulate = LIGHT_ON if open else LIGHT_OFF
 	if open:
+		GameEvents.mechanism_cue.emit(GameEvents.MechanismCue.DOOR_OPEN)
 		opened.emit()
 	else:
 		closed.emit()
