@@ -78,7 +78,7 @@ Level names: 1 First Echo · 2 Double Action · 3 Different Paths · 4 Time Inte
 
 ## Download & play
 
-1. Download the Windows ZIP from the [latest published release](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest). The v0.7 source includes the epilogue.
+1. Download the Windows ZIP with all eleven levels, including the epilogue, from the [latest release](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest).
 2. Unzip and run `EchoesOfYesterday.exe` (Windows 10/11 64-bit, nothing to install).
 3. If Windows SmartScreen warns about an unrecognized app: this build is not code-signed — click **More info → Run anyway**. Full details are in `操作说明.txt` inside the zip (Chinese, with per-level hints).
 

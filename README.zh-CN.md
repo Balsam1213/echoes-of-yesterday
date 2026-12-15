@@ -78,7 +78,7 @@
 
 ## 下载与运行
 
-1. 从[最新已发布版本](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest)下载 Windows ZIP。尾声可从 v0.7 源码运行。
+1. 从[最新发布页](https://github.com/Balsam1213/echoes-of-yesterday/releases/latest)下载 Windows ZIP，包含主线和尾声共十一关。
 2. 解压后双击 `EchoesOfYesterday.exe`(Windows 10/11 64 位,无需安装)。
 3. 若 Windows SmartScreen 提示"无法识别的应用":本构建未购买代码签名证书——点击**更多信息 → 仍要运行**。zip 内附完整 `操作说明.txt`(含轻度剧透的分关提示)。
 
