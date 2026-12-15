@@ -80,4 +80,4 @@ Windows 10/11 64 位;无需安装,双击 EchoesOfYesterday.exe 即可游玩。
 · 手柄支持与正式像素美术将在后续版本加入;
 · SmartScreen 提示的彻底消除需要购买代码签名证书(见发布说明)。
 
-游戏版本见发布页。开发与测试使用 Godot 4.7.2。
+Windows v0.5（chapter3-v0.2）。开发与测试使用 Godot 4.7.2。
